@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import DestinationPhoto from "@/components/DestinationPhoto";
 import PlanButton from "@/components/PlanButton";
-import Postcard from "@/components/Postcard";
 import { BUDGET_LABELS, DESTINATION_BY_SLUG, TRANSIT_LABELS, type Destination } from "@/data/destinations";
 import { scoreDestination } from "@/lib/quiz";
 import { useQuizAnswers } from "@/lib/storage";
 
-/** 찜한 여행지 2~3곳을 표로 비교합니다. 가장 좋은 값에는 ★ 표시. */
+/** 찜한 여행지 2~3곳을 표로 비교합니다. 가장 좋은 값은 강조해서 보여 줍니다. */
 export default function CompareTable({ slugs }: { slugs: string[] }) {
   const { answers } = useQuizAnswers();
   const list = slugs.map((s) => DESTINATION_BY_SLUG.get(s)!);
@@ -47,16 +47,16 @@ export default function CompareTable({ slugs }: { slugs: string[] }) {
   ];
 
   return (
-    <div className="mt-6 overflow-x-auto rounded-3xl border border-line bg-surface">
-      <table className="w-full min-w-[560px] border-collapse text-sm">
-        <caption className="sr-only">선택한 여행지 비교표</caption>
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full min-w-[600px] table-fixed border-collapse text-[15px]">
+        <caption className="sr-only">선택한 여행지 비교표. 가장 좋은 값은 굵게 표시됩니다.</caption>
         <thead>
           <tr>
-            <th scope="col" className="w-28 p-4 text-left text-xs font-black text-muted">
+            <th scope="col" className="w-32 pb-4 text-left align-bottom text-sm font-medium text-muted">
               항목
             </th>
             {list.map((d) => (
-              <th key={d.slug} scope="col" className="p-4 text-left align-bottom">
+              <th key={d.slug} scope="col" className="px-4 pb-4 text-left align-bottom font-normal">
                 <Header d={d} />
               </th>
             ))}
@@ -65,27 +65,23 @@ export default function CompareTable({ slugs }: { slugs: string[] }) {
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-t border-line">
-              <th scope="row" className="p-4 text-left text-xs font-black text-muted">
+              <th scope="row" className="py-4 pr-4 text-left text-sm font-medium text-muted">
                 {row.label}
               </th>
               {row.cells.map((c, i) => (
-                <td key={i} className={`p-4 font-semibold ${row.best?.[i] ? "bg-teal-soft text-teal-ink" : ""}`}>
-                  {row.best?.[i] && (
-                    <span aria-label="가장 좋음" className="mr-1">
-                      ★
-                    </span>
-                  )}
+                <td key={i} className={`px-4 py-4 ${row.best?.[i] ? "font-bold text-accent" : "text-ink-soft"}`}>
                   {c}
+                  {row.best?.[i] && <span className="sr-only"> (가장 좋음)</span>}
                 </td>
               ))}
             </tr>
           ))}
           <tr className="border-t border-line">
-            <th scope="row" className="p-4 text-left text-xs font-black text-muted">
+            <th scope="row" className="py-4 pr-4 text-left text-sm font-medium text-muted">
               결정했다면
             </th>
             {list.map((d) => (
-              <td key={d.slug} className="p-4">
+              <td key={d.slug} className="px-4 py-4">
                 <PlanButton slug={d.slug} small />
               </td>
             ))}
@@ -98,9 +94,11 @@ export default function CompareTable({ slugs }: { slugs: string[] }) {
 
 function Header({ d }: { d: Destination }) {
   return (
-    <Link href={`/destinations/${d.slug}`} className="group flex items-center gap-3">
-      <Postcard destination={d} size="thumb" className="size-12 shrink-0 rounded-xl" />
-      <span className="font-serif text-xl font-black group-hover:underline">{d.name}</span>
+    <Link href={`/destinations/${d.slug}`} className="group block">
+      <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-mist">
+        <DestinationPhoto slug={d.slug} sizes="240px" decorative />
+      </span>
+      <span className="mt-3 block text-lg font-bold group-hover:underline">{d.name}</span>
     </Link>
   );
 }

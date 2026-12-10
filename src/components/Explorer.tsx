@@ -1,14 +1,13 @@
 "use client";
 
+import { RotateCcw, Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
 import DestinationCard from "@/components/DestinationCard";
 import {
-  BUDGET_LABELS,
   DESTINATIONS,
   REGIONS,
   SEASONS,
-  THEME_EMOJI,
   THEMES,
   type Budget,
   type Region,
@@ -17,7 +16,7 @@ import {
 } from "@/data/destinations";
 import { rankDestinations } from "@/lib/quiz";
 import { useHydrated, useQuizAnswers } from "@/lib/storage";
-import { btnGhost, chip, input } from "@/lib/ui";
+import { btnText, chip, input } from "@/lib/ui";
 
 type Sort = "match" | "name" | "budget";
 
@@ -52,7 +51,7 @@ export default function Explorer() {
     const q = query.replace(/\s/g, "");
     const list = DESTINATIONS.filter(
       (d) =>
-        (!q || d.name.replace(/\s|·/g, "").includes(q) || d.tagline.replace(/\s/g, "").includes(q)) &&
+        (!q || d.name.replace(/\s|·/g, "").includes(q) || d.tagline.replace(/\s/g, "").includes(q) || d.themes.some((t) => t === q)) &&
         (regions.length === 0 || regions.includes(d.region)) &&
         (themes.length === 0 || themes.every((t) => d.themes.includes(t))) &&
         (!season || d.seasons.includes(season)) &&
@@ -82,98 +81,97 @@ export default function Explorer() {
 
   return (
     <>
-      <div className="mt-8 space-y-4 rounded-3xl border border-line bg-surface p-4 sm:p-6">
-        <label className="block">
-          <span className="sr-only">여행지 이름으로 검색</span>
+      <div className="mt-8 border-y border-line py-6">
+        <label className="relative block max-w-md">
+          <span className="sr-only">여행지 검색</span>
+          <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="🔍  여행지 이름으로 검색 (예: 부산, 바다)"
-            className={input}
+            placeholder="여행지 이름이나 테마로 검색"
+            className={`${input} pl-11`}
           />
         </label>
 
-        <FilterRow label="권역">
-          {REGIONS.map((r) => (
-            <button
-              key={r}
-              type="button"
-              className={chip}
-              aria-pressed={regions.includes(r)}
-              onClick={() => setRegions(toggleIn(regions, r))}
-            >
-              {r}
-            </button>
-          ))}
-        </FilterRow>
+        <div className="mt-6 space-y-3">
+          <FilterRow label="권역">
+            {REGIONS.map((r) => (
+              <button
+                key={r}
+                type="button"
+                className={chip}
+                aria-pressed={regions.includes(r)}
+                onClick={() => setRegions(toggleIn(regions, r))}
+              >
+                {r}
+              </button>
+            ))}
+          </FilterRow>
 
-        <FilterRow label="테마" hint="모두 포함">
-          {THEMES.map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={chip}
-              aria-pressed={themes.includes(t)}
-              onClick={() => setThemes(toggleIn(themes, t))}
-            >
-              <span aria-hidden="true">{THEME_EMOJI[t]}</span>
-              {t}
-            </button>
-          ))}
-        </FilterRow>
+          <FilterRow label="테마">
+            {THEMES.map((t) => (
+              <button
+                key={t}
+                type="button"
+                className={chip}
+                aria-pressed={themes.includes(t)}
+                onClick={() => setThemes(toggleIn(themes, t))}
+              >
+                {t}
+              </button>
+            ))}
+          </FilterRow>
 
-        <FilterRow label="계절">
-          {SEASONS.map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={chip}
-              aria-pressed={season === s}
-              onClick={() => setSeason(season === s ? null : s)}
-            >
-              {s}
-            </button>
-          ))}
-        </FilterRow>
+          <FilterRow label="계절">
+            {SEASONS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={chip}
+                aria-pressed={season === s}
+                onClick={() => setSeason(season === s ? null : s)}
+              >
+                {s}
+              </button>
+            ))}
+          </FilterRow>
 
-        <FilterRow label="예산">
-          {([1, 2] as Budget[]).map((b) => (
-            <button
-              key={b}
-              type="button"
-              className={chip}
-              aria-pressed={budget === b}
-              onClick={() => setBudget(budget === b ? null : b)}
-            >
-              💰 {b === 1 ? `${BUDGET_LABELS[1]}한 곳` : `${BUDGET_LABELS[2]} 이하`}
+          <FilterRow label="예산·교통">
+            <button type="button" className={chip} aria-pressed={budget === 1} onClick={() => setBudget(budget === 1 ? null : 1)}>
+              알뜰한 곳
             </button>
-          ))}
-          <span className="mx-1 h-6 w-px shrink-0 bg-line" aria-hidden="true" />
-          <button type="button" className={chip} aria-pressed={transitOnly} onClick={() => setTransitOnly(!transitOnly)}>
-            🚆 대중교통 편리한 곳만
-          </button>
-        </FilterRow>
+            <button type="button" className={chip} aria-pressed={budget === 2} onClick={() => setBudget(budget === 2 ? null : 2)}>
+              예산 보통 이하
+            </button>
+            <button type="button" className={chip} aria-pressed={transitOnly} onClick={() => setTransitOnly(!transitOnly)}>
+              대중교통이 편리한 곳
+            </button>
+          </FilterRow>
+        </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-bold" aria-live="polite">
-          <span className="text-coral-ink">{results.length}</span>곳의 여행지
+        <p className="flex items-center gap-2 text-[15px]" aria-live="polite">
+          <span>
+            여행지 <strong className="font-semibold">{results.length}</strong>곳
+          </span>
           {activeCount > 0 && (
-            <button type="button" onClick={reset} className={`${btnGhost} ml-2`}>
-              ↺ 조건 초기화
+            <button type="button" onClick={reset} className={btnText}>
+              <RotateCcw aria-hidden="true" className="size-3.5" />
+              필터 초기화
             </button>
           )}
         </p>
-        <label className="flex items-center gap-2 text-sm font-semibold">
-          정렬
+        <label className="flex items-center gap-2 text-sm text-muted">
+          <span className="sr-only">정렬</span>
           <select
             value={sort}
             onChange={(e) => setSortChoice(e.target.value as Sort)}
-            className="rounded-full border border-line bg-surface px-3 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-coral"
+            className="h-10 rounded-lg border border-line bg-canvas px-3 text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-ink"
           >
             <option value="match" disabled={!quizDone}>
-              취향 매칭순{quizDone ? "" : " (테스트 필요)"}
+              취향 매칭순{quizDone ? "" : " (테스트 후 가능)"}
             </option>
             <option value="name">이름순</option>
             <option value="budget">예산 낮은순</option>
@@ -182,20 +180,18 @@ export default function Explorer() {
       </div>
 
       {results.length > 0 ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((d) => (
             <DestinationCard key={d.slug} destination={d} match={quizDone ? scores?.get(d.slug) : undefined} />
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-3xl border border-dashed border-line bg-surface px-6 py-16 text-center">
-          <p className="text-5xl" aria-hidden="true">
-            🧳
-          </p>
-          <p className="mt-4 text-lg font-black">조건에 맞는 여행지가 없어요</p>
-          <p className="mt-1 text-muted">조건을 하나씩 줄여 보세요.</p>
-          <button type="button" onClick={reset} className={`${btnGhost} mt-4 border border-line`}>
-            ↺ 조건 초기화
+        <div className="mt-6 rounded-xl bg-mist px-6 py-20 text-center">
+          <Search aria-hidden="true" className="mx-auto size-8 text-muted" strokeWidth={1.5} />
+          <p className="mt-4 text-lg font-bold">조건에 맞는 여행지가 없어요</p>
+          <p className="mt-1 text-muted">필터를 하나씩 줄여 보세요.</p>
+          <button type="button" onClick={reset} className={`${btnText} mt-3 underline underline-offset-4`}>
+            필터 초기화
           </button>
         </div>
       )}
@@ -203,15 +199,12 @@ export default function Explorer() {
   );
 }
 
-function FilterRow({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+function FilterRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-3">
-      <span className="w-12 shrink-0 text-sm font-black text-muted">
-        {label}
-        {hint && <span className="block text-[10px] font-semibold">{hint}</span>}
-      </span>
+    <div role="group" aria-label={label} className="flex items-center gap-4">
+      <span className="w-16 shrink-0 text-sm font-semibold text-ink-soft">{label}</span>
       {/* 모바일에서는 가로로 밀어서 보기 */}
-      <div className="no-scrollbar -mr-4 flex gap-2 overflow-x-auto pr-4 pb-1 sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0">
+      <div className="no-scrollbar -mr-5 flex gap-2 overflow-x-auto pr-5 sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0">
         {children}
       </div>
     </div>

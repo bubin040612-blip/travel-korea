@@ -1,26 +1,22 @@
 @import "tailwindcss";
 
-/* 색상·글꼴 토큰. 컴포넌트에서는 bg-paper, text-ink, bg-coral 처럼 이름으로 씁니다. */
+/* 색상 토큰. 컴포넌트에서는 bg-canvas, text-ink, text-accent 처럼 이름으로 씁니다.
+   사진이 주인공이 되도록 화면은 흰색·회색 위주로 차분하게, 강조색은 한 가지만 씁니다. */
 @theme {
-  --color-paper: #f7f4ee;
-  --color-sand: #efe8dc;
-  --color-surface: #ffffff;
-  --color-ink: #12263a;
-  --color-ink-soft: #2b4257;
-  --color-muted: #5d6c78;
-  --color-line: #e4ddd1;
-  --color-coral: #ff6b4a;
-  --color-coral-ink: #c2410c;
-  --color-coral-soft: #ffe8e0;
-  --color-teal: #0f9d94;
-  --color-teal-ink: #0b6f69;
-  --color-teal-soft: #dbf3f0;
-  --color-gold: #f5b83d;
-}
+  --color-canvas: #ffffff;
+  --color-mist: #f5f4f1;
+  --color-ink: #16181d;
+  --color-ink-soft: #40444c;
+  --color-muted: #737882;
+  --color-line: #e6e4df;
+  --color-accent: #d4472b;
+  --color-accent-ink: #b23a22;
+  --color-accent-soft: #fcece8;
+  --color-amber: #e0a23b;
+  --color-pine: #2f6f73;
 
-@theme inline {
-  --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif-kr), "AppleMyungjo", "Batang", serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
 }
 
 html {
@@ -29,17 +25,25 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  letter-spacing: -0.01em;
   word-break: keep-all; /* 한국어 단어 중간에서 줄바꿈하지 않기 */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
 }
 
 ::selection {
-  background: var(--color-coral-soft);
+  background: var(--color-accent-soft);
 }
 
-/* 모바일에서 가로로 넘기는 필터 줄: 스크롤바는 숨기고 스와이프만 */
+/* 모바일에서 가로로 넘기는 목록: 스크롤바는 숨기고 스와이프만 */
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -47,17 +51,10 @@ body {
   }
 }
 
-/* 엽서 카드에 깔리는 은은한 빛 */
-.postcard-glow {
-  background-image:
-    radial-gradient(120% 80% at 85% 0%, rgb(255 255 255 / 0.35), transparent 55%),
-    radial-gradient(80% 60% at 0% 100%, rgb(0 0 0 / 0.18), transparent 60%);
-}
-
-@keyframes rise {
+@keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -65,30 +62,15 @@ body {
   }
 }
 
-.animate-rise {
-  animation: rise 0.35s ease-out both;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-  }
-  50% {
-    transform: translateY(-8px) rotate(var(--tilt, 0deg));
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-rise,
-  .animate-float {
+  .animate-fade-up {
     animation: none;
   }
 }

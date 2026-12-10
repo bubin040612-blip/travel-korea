@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { DESTINATION_BY_SLUG } from "@/data/destinations";
 import { scoreDestination } from "@/lib/quiz";
@@ -15,17 +16,20 @@ export default function MatchBadge({ slug }: { slug: string }) {
 
   if (!answers) {
     return (
-      <Link href="/quiz" className="text-sm font-bold text-coral-ink underline-offset-4 hover:underline">
-        🧭 취향 테스트 하고 매칭률 보기
+      <Link href="/quiz" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
+        취향 테스트로 나와 잘 맞는지 확인하기
+        <ArrowRight aria-hidden="true" className="size-4" />
       </Link>
     );
   }
 
   const { score, reasons } = scoreDestination(d, answers);
   return (
-    <p className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="rounded-full bg-ink px-3 py-1.5 font-black text-white">내 취향과 {score}% 일치</span>
-      {reasons.length > 0 && <span className="font-semibold text-muted">{reasons.slice(0, 3).join(" · ")}</span>}
+    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+      <span className="font-semibold">
+        내 취향과 <span className="text-accent">{score}%</span> 일치
+      </span>
+      {reasons.length > 0 && <span className="text-muted">{reasons.slice(0, 3).join(" · ")}</span>}
     </p>
   );
 }

@@ -25,8 +25,9 @@ export type QuestionKey = keyof Answers;
 type Option<K extends QuestionKey> = {
   value: Answers[K];
   label: string;
-  emoji: string;
   hint?: string;
+  /** 보기 옆에 보여 줄 사진 (여행지 slug) */
+  photo?: string;
 };
 
 export type Question<K extends QuestionKey = QuestionKey> = {
@@ -40,66 +41,66 @@ export const QUESTIONS: Question[] = [
     key: "companion",
     title: "누구와 떠나나요?",
     options: [
-      { value: "혼자", label: "혼자", emoji: "🎒", hint: "내 속도대로" },
-      { value: "친구", label: "친구와", emoji: "👯", hint: "함께라서 신나게" },
-      { value: "연인", label: "연인과", emoji: "💑", hint: "둘만의 추억" },
-      { value: "가족", label: "가족과", emoji: "👨‍👩‍👧", hint: "모두가 편하게" },
+      { value: "혼자", label: "혼자", hint: "내 속도대로" },
+      { value: "친구", label: "친구와", hint: "함께라서 신나게" },
+      { value: "연인", label: "연인과", hint: "둘만의 추억" },
+      { value: "가족", label: "가족과", hint: "모두가 편하게" },
     ],
   },
   {
     key: "season",
     title: "언제 떠날 예정인가요?",
     options: [
-      { value: "봄", label: "봄", emoji: "🌸", hint: "3~5월" },
-      { value: "여름", label: "여름", emoji: "☀️", hint: "6~8월" },
-      { value: "가을", label: "가을", emoji: "🍁", hint: "9~11월" },
-      { value: "겨울", label: "겨울", emoji: "❄️", hint: "12~2월" },
+      { value: "봄", label: "봄", hint: "3~5월" },
+      { value: "여름", label: "여름", hint: "6~8월" },
+      { value: "가을", label: "가을", hint: "9~11월" },
+      { value: "겨울", label: "겨울", hint: "12~2월" },
     ],
   },
   {
     key: "scenery",
     title: "가장 끌리는 풍경은?",
     options: [
-      { value: "바다", label: "탁 트인 바다", emoji: "🌊" },
-      { value: "자연", label: "산과 숲", emoji: "🌲" },
-      { value: "역사", label: "오래된 거리와 유적", emoji: "🏯" },
-      { value: "야경", label: "반짝이는 야경", emoji: "🌃" },
+      { value: "바다", label: "탁 트인 바다", hint: "해변 산책과 바다 전망", photo: "geoje" },
+      { value: "자연", label: "산과 숲", hint: "등산과 숲길 걷기", photo: "sokcho" },
+      { value: "역사", label: "오래된 거리와 유적", hint: "한옥, 고궁, 옛 마을", photo: "andong" },
+      { value: "야경", label: "반짝이는 야경", hint: "다리 조명과 밤바다", photo: "busan" },
     ],
   },
   {
     key: "style",
     title: "나의 여행 스타일은?",
     options: [
-      { value: "여유", label: "여유롭게 쉬기", emoji: "☕", hint: "한두 곳만 천천히" },
-      { value: "알참", label: "알차게 둘러보기", emoji: "🗺️", hint: "명소는 다 가 봐야지" },
-      { value: "액티비티", label: "몸으로 즐기기", emoji: "🏄", hint: "체험이 최고" },
+      { value: "여유", label: "여유롭게 쉬기", hint: "한두 곳만 천천히" },
+      { value: "알참", label: "알차게 둘러보기", hint: "명소는 다 가 봐야지" },
+      { value: "액티비티", label: "몸으로 즐기기", hint: "체험이 최고" },
     ],
   },
   {
     key: "priority",
     title: "이번 여행에서 꼭 챙기고 싶은 것은?",
     options: [
-      { value: "맛집", label: "맛집 탐방", emoji: "🍜" },
-      { value: "감성", label: "사진 남기기", emoji: "📸" },
-      { value: "액티비티", label: "새로운 체험", emoji: "🎢" },
-      { value: "힐링", label: "조용한 휴식", emoji: "🍃" },
+      { value: "맛집", label: "맛집 탐방", hint: "그 지역 대표 음식", photo: "jeonju" },
+      { value: "감성", label: "사진 남기기", hint: "예쁜 마을과 포토 스폿", photo: "namhae" },
+      { value: "액티비티", label: "새로운 체험", hint: "케이블카, 서핑 같은 체험", photo: "mokpo" },
+      { value: "힐링", label: "조용한 휴식", hint: "숲과 바다에서 쉬어 가기", photo: "damyang" },
     ],
   },
   {
     key: "budget",
     title: "1인 예산은 어느 정도인가요?",
     options: [
-      { value: 1, label: "알뜰하게", emoji: "🪙", hint: "1박 2일 15만 원 안팎" },
-      { value: 2, label: "적당하게", emoji: "💳", hint: "1박 2일 25만 원 안팎" },
-      { value: 3, label: "넉넉하게", emoji: "💎", hint: "비행기 여행도 OK" },
+      { value: 1, label: "알뜰하게", hint: "1박 2일 15만 원 안팎" },
+      { value: 2, label: "적당하게", hint: "1박 2일 25만 원 안팎" },
+      { value: 3, label: "넉넉하게", hint: "비행기 여행도 OK" },
     ],
   },
   {
     key: "transport",
     title: "이동은 어떻게 하나요?",
     options: [
-      { value: "대중교통", label: "기차·버스로", emoji: "🚆", hint: "차가 없어요" },
-      { value: "자동차", label: "자동차로", emoji: "🚗", hint: "운전할 수 있어요" },
+      { value: "대중교통", label: "기차·버스로", hint: "차가 없어요" },
+      { value: "자동차", label: "자동차로", hint: "운전할 수 있어요" },
     ],
   },
 ] as Question[];

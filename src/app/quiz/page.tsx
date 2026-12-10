@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import QuizFlow from "@/components/QuizFlow";
+import { container } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "여행 취향 테스트",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function QuizPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-6 sm:pt-12">
+    <div className={`${container} min-h-[calc(100svh-4rem)] pt-12 sm:pt-16`}>
       <QuizFlow />
     </div>
   );

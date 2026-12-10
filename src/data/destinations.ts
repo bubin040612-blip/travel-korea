@@ -18,8 +18,6 @@ export type Budget = 1 | 2 | 3;
 export type Transit = 1 | 2 | 3;
 /** 여유 = 쉬어 가는 여행, 알참 = 많이 보는 여행 */
 export type Pace = "여유" | "알참";
-/** 카드 일러스트 모양 */
-export type Motif = "wave" | "mountain" | "hanok" | "city" | "forest";
 
 export type Stop = {
   time: "오전" | "점심" | "오후" | "저녁";
@@ -31,7 +29,6 @@ export type Destination = {
   slug: string;
   name: string;
   region: Region;
-  emoji: string;
   tagline: string;
   description: string;
   themes: Theme[];
@@ -45,8 +42,6 @@ export type Destination = {
   foods: string[];
   itinerary: [Stop[], Stop[]];
   tip: string;
-  colors: [string, string];
-  motif: Motif;
 };
 
 export const BUDGET_LABELS: Record<Budget, string> = { 1: "알뜰", 2: "보통", 3: "넉넉" };
@@ -56,23 +51,11 @@ export const TRANSIT_LABELS: Record<Transit, string> = {
   3: "대중교통 편리",
 };
 
-export const THEME_EMOJI: Record<Theme, string> = {
-  바다: "🌊",
-  자연: "🌿",
-  역사: "🏛️",
-  맛집: "🍜",
-  감성: "📸",
-  야경: "🌃",
-  액티비티: "🏄",
-  힐링: "🍃",
-};
-
 export const DESTINATIONS: Destination[] = [
   {
     slug: "busan",
     name: "부산",
     region: "경상",
-    emoji: "🌊",
     tagline: "바다와 야경, 맛집이 한 번에",
     description:
       "해운대와 광안리의 바다, 광안대교 야경, 시장 먹거리까지 1박 2일이 모자란 도시예요. KTX로 가기 편하고 지하철이 잘 되어 있어 차 없이 여행하기 좋아요.",
@@ -105,14 +88,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "광안대교 조명은 해가 진 뒤에 켜지니 저녁 일정은 광안리에 맞춰 보세요.",
-    colors: ["#38bdf8", "#1e3a8a"],
-    motif: "wave",
   },
   {
     slug: "gangneung",
     name: "강릉",
     region: "강원",
-    emoji: "☕",
     tagline: "바다 보며 커피 한 잔",
     description:
       "안목해변 커피거리와 경포 바다, 오죽헌 같은 역사 명소가 가까이 모여 있는 동해안 도시예요. KTX 강릉선 덕분에 서울에서 당일치기도 가능해요.",
@@ -145,14 +125,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "동해 일출을 보고 싶다면 해 뜨는 시각을 미리 확인하고 해변으로 나가 보세요.",
-    colors: ["#67e8f9", "#0f766e"],
-    motif: "wave",
   },
   {
     slug: "gyeongju",
     name: "경주",
     region: "경상",
-    emoji: "🏯",
     tagline: "도시 전체가 지붕 없는 박물관",
     description:
       "신라 천년의 수도예요. 불국사와 석굴암, 대릉원과 첨성대가 가까이 있고, 밤에는 동궁과 월지의 야경이 아름다워요. 황리단길에서는 한옥 카페와 맛집을 즐길 수 있어요.",
@@ -185,14 +162,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "시내 유적지는 평지에 모여 있어 자전거나 걸어서 둘러보기 좋아요.",
-    colors: ["#fbbf24", "#9a3412"],
-    motif: "hanok",
   },
   {
     slug: "jeonju",
     name: "전주",
     region: "전라",
-    emoji: "🥢",
     tagline: "한옥 골목에서 맛보는 진짜 한식",
     description:
       "수백 채의 한옥이 모인 전주한옥마을과 경기전, 전동성당이 걸어서 닿는 거리에 있어요. 비빔밥과 콩나물국밥으로 유명한 맛의 도시라 먹방 여행지로 인기예요.",
@@ -225,14 +199,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "남부시장 야시장은 주로 주말 저녁에 열려요. 방문 전 운영 일정을 확인해 보세요.",
-    colors: ["#fdba74", "#9a3412"],
-    motif: "hanok",
   },
   {
     slug: "yeosu",
     name: "여수",
     region: "전라",
-    emoji: "🌙",
     tagline: "노래 속 그 밤바다",
     description:
       "해상케이블카와 돌산대교 조명으로 '여수 밤바다'라는 말이 생긴 항구 도시예요. 동백꽃 섬 오동도와 바다 절벽 위 향일암도 꼭 들를 만해요.",
@@ -265,14 +236,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "향일암 일출을 보려면 숙소를 돌산 쪽에 잡는 것이 편해요.",
-    colors: ["#818cf8", "#0f172a"],
-    motif: "wave",
   },
   {
     slug: "jeju",
     name: "제주",
     region: "제주",
-    emoji: "🍊",
     tagline: "비행기 타고 떠나는 섬 여행",
     description:
       "한라산과 오름, 에메랄드빛 바다, 돌담길까지 육지와 다른 풍경을 가진 섬이에요. 볼거리가 넓게 흩어져 있어 렌터카로 다니면 훨씬 편해요.",
@@ -305,14 +273,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "볼거리가 섬 전체에 흩어져 있어요. 하루는 서쪽, 하루는 동쪽처럼 권역을 나눠 다니면 이동 시간이 줄어요.",
-    colors: ["#4ade80", "#0e7490"],
-    motif: "mountain",
   },
   {
     slug: "tongyeong",
     name: "통영",
     region: "경상",
-    emoji: "⛵",
     tagline: "한려수도의 섬들을 내려다보는 항구",
     description:
       "섬이 많은 다도해와 벽화 마을, 케이블카와 루지까지 볼거리와 놀거리가 고루 있는 남해안 항구 도시예요. 충무김밥과 꿀빵의 고향이기도 해요.",
@@ -345,14 +310,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "케이블카와 루지는 같은 동네에 있어 묶어서 가면 편해요. 주말에는 대기 줄이 길 수 있어요.",
-    colors: ["#2dd4bf", "#1e40af"],
-    motif: "wave",
   },
   {
     slug: "sokcho",
     name: "속초",
     region: "강원",
-    emoji: "🏔️",
     tagline: "설악산과 동해를 하루에",
     description:
       "설악산 국립공원과 동해 바다가 맞닿은 도시예요. 관광수산시장의 닭강정, 아바이마을의 순대처럼 먹거리도 풍부해 산과 바다, 맛집을 함께 즐길 수 있어요.",
@@ -385,14 +347,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "단풍철 설악산은 매우 붐비니 아침 일찍 출발하세요.",
-    colors: ["#38bdf8", "#166534"],
-    motif: "mountain",
   },
   {
     slug: "andong",
     name: "안동",
     region: "경상",
-    emoji: "🎭",
     tagline: "선비의 고장에서 만나는 전통",
     description:
       "유네스코 세계유산 하회마을과 도산서원이 있는 전통문화의 도시예요. 안동찜닭과 간고등어로 유명하고, 밤에는 월영교 조명이 운치를 더해요.",
@@ -425,14 +384,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "하회마을에서는 탈춤 공연이 열리는 날이 있어요. 공연 일정을 미리 확인해 보세요.",
-    colors: ["#d9a441", "#3f6212"],
-    motif: "hanok",
   },
   {
     slug: "damyang",
     name: "담양",
     region: "전라",
-    emoji: "🎋",
     tagline: "대나무 숲에서 쉬어 가는 하루",
     description:
       "하늘 높이 뻗은 대나무 숲 죽녹원과 메타세쿼이아 가로수길로 유명한 초록빛 고장이에요. 떡갈비와 대통밥을 맛보며 천천히 쉬어 가기 좋아요.",
@@ -465,14 +421,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "죽녹원, 관방제림, 국수거리는 걸어서 이어지니 첫날은 걸어서 둘러보세요.",
-    colors: ["#86efac", "#14532d"],
-    motif: "forest",
   },
   {
     slug: "suncheon",
     name: "순천",
     region: "전라",
-    emoji: "🌾",
     tagline: "갈대와 정원이 있는 생태 도시",
     description:
       "끝없이 펼쳐진 갈대밭의 순천만습지와 넓은 순천만국가정원이 있는 생태 도시예요. 조선 시대 마을이 그대로 남은 낙안읍성도 가까워요.",
@@ -505,14 +458,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "순천만습지 용산전망대는 해 질 녘 풍경이 유명해요. 오후 늦게 올라가 보세요.",
-    colors: ["#bef264", "#a16207"],
-    motif: "forest",
   },
   {
     slug: "namhae",
     name: "남해",
     region: "경상",
-    emoji: "🏝️",
     tagline: "드라이브로 즐기는 보물섬",
     description:
       "계단식 논이 바다로 이어지는 다랭이마을, 이국적인 독일마을, 금산 보리암의 절경까지 있는 섬이에요. 해안도로를 따라 섬을 한 바퀴 도는 드라이브 여행지예요.",
@@ -545,14 +495,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "대중교통으로는 돌아보기 어려워요. 자동차 여행을 추천해요.",
-    colors: ["#5eead4", "#0369a1"],
-    motif: "wave",
   },
   {
     slug: "gunsan",
     name: "군산",
     region: "전라",
-    emoji: "📷",
     tagline: "시간이 멈춘 듯한 근대 골목",
     description:
       "일제강점기 근대 건축물이 남은 원도심과 영화 촬영지, 철길마을을 걸으며 옛 시간을 여행하는 도시예요. 오래된 빵집과 짬뽕 맛집도 유명해요.",
@@ -585,14 +532,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "원도심 명소는 걸어서 10~20분 거리에 모여 있어요. 편한 신발을 챙기세요.",
-    colors: ["#fda4af", "#7f1d1d"],
-    motif: "city",
   },
   {
     slug: "chuncheon",
     name: "춘천",
     region: "강원",
-    emoji: "🚲",
     tagline: "호수와 닭갈비의 도시",
     description:
       "호수로 둘러싸인 낭만 도시예요. 레일바이크와 소양강스카이워크를 즐기고 닭갈비와 막국수로 마무리해요. ITX-청춘으로 서울에서 1시간 남짓이라 가볍게 떠나기 좋아요.",
@@ -625,14 +569,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "남이섬은 춘천시에 속하지만 배는 가평 선착장에서 타요. 경춘선 가평역에서 가까워요.",
-    colors: ["#93c5fd", "#065f46"],
-    motif: "forest",
   },
   {
     slug: "danyang",
     name: "단양",
     region: "충청",
-    emoji: "🪂",
     tagline: "하늘을 나는 강변 마을",
     description:
       "남한강 위에 솟은 도담삼봉과 절벽 위 스카이워크, 패러글라이딩까지 즐길 수 있는 액티비티 여행지예요. 석회암 동굴과 마늘 요리도 유명해요.",
@@ -665,14 +606,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "패러글라이딩은 날씨 영향을 많이 받아요. 일정에 여유를 두고 예약하세요.",
-    colors: ["#6ee7b7", "#1e3a8a"],
-    motif: "mountain",
   },
   {
     slug: "mokpo",
     name: "목포",
     region: "전라",
-    emoji: "🚡",
     tagline: "바다를 건너는 케이블카와 근대 골목",
     description:
       "유달산을 지나 바다 건너 고하도까지 이어지는 해상케이블카와 근대 건축물이 남은 원도심이 있는 항구 도시예요. 세발낙지와 민어 등 남도 음식의 본고장이에요.",
@@ -705,14 +643,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "케이블카는 해 질 무렵 타면 다도해 노을을 볼 수 있어요.",
-    colors: ["#fb923c", "#1e3a8a"],
-    motif: "wave",
   },
   {
     slug: "geoje",
     name: "거제",
     region: "경상",
-    emoji: "🌬️",
     tagline: "바람의 언덕에서 바라본 남해",
     description:
       "풍차가 서 있는 바람의 언덕, 유람선으로 가는 정원 섬 외도, 몽돌이 구르는 해변까지 남해안의 절경이 모인 섬이에요. 해안도로를 따라 드라이브하기 좋아요.",
@@ -745,14 +680,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "외도 유람선은 날씨에 따라 운항하지 않을 수 있어요. 출발 전 운항 여부를 확인하세요.",
-    colors: ["#f9a8d4", "#0e7490"],
-    motif: "wave",
   },
   {
     slug: "gongju-buyeo",
     name: "공주·부여",
     region: "충청",
-    emoji: "👑",
     tagline: "백제의 숨결을 따라가는 여행",
     description:
       "백제의 두 번째, 세 번째 도읍이었던 곳이에요. 공산성과 무령왕릉, 부여의 정림사지와 궁남지 등 유네스코 세계유산 '백제역사유적지구'를 둘러보는 역사 여행지예요.",
@@ -785,14 +717,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "7월 전후에는 궁남지 연꽃이 한창이에요.",
-    colors: ["#fde047", "#713f12"],
-    motif: "hanok",
   },
   {
     slug: "incheon",
     name: "인천",
     region: "수도권",
-    emoji: "🥟",
     tagline: "지하철로 떠나는 개항장 여행",
     description:
       "개항 이후 들어온 근대 문화가 남아 있는 차이나타운과 개항장 거리, 동화마을, 월미도까지 지하철로 갈 수 있는 가까운 여행지예요. 당일치기로도 충분해요.",
@@ -825,14 +754,11 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "1호선 인천역에서 내리면 차이나타운이 바로 앞이에요.",
-    colors: ["#f87171", "#1e293b"],
-    motif: "city",
   },
   {
     slug: "yangyang",
     name: "양양",
     region: "강원",
-    emoji: "🏄",
     tagline: "서핑 성지에서 즐기는 여름",
     description:
       "죽도·인구해변을 중심으로 서핑 숍과 감성 카페가 모여 '서핑 성지'로 불리는 바닷가예요. 바다 절벽 위 낙산사와 하조대에서 동해 풍경도 즐길 수 있어요.",
@@ -865,8 +791,6 @@ export const DESTINATIONS: Destination[] = [
       ],
     ],
     tip: "서핑 강습은 대부분 장비 대여가 포함돼 있어요. 수영복과 갈아입을 옷만 챙기면 돼요.",
-    colors: ["#22d3ee", "#f59e0b"],
-    motif: "wave",
   },
 ];
 

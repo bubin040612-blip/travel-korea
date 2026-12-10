@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSaved, useTrips } from "@/lib/storage";
 import { btnPrimary, btnSmall } from "@/lib/ui";
@@ -20,7 +21,8 @@ export default function PlanButton({ slug, small = false }: { slug: string; smal
       }}
       className={small ? btnSmall : btnPrimary}
     >
-      <span aria-hidden="true">🗓️</span> 여행 계획 만들기
+      <CalendarPlus aria-hidden="true" className={small ? "size-4" : "size-[18px]"} />
+      여행 계획 만들기
     </button>
   );
 }

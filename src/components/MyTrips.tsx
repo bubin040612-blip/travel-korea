@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarPlus, Check, Heart, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -8,7 +9,7 @@ import DestinationCard from "@/components/DestinationCard";
 import TripPlanner from "@/components/TripPlanner";
 import { DESTINATION_BY_SLUG } from "@/data/destinations";
 import { useHydrated, useSaved, useTrips } from "@/lib/storage";
-import { btnAccent, btnSecondary } from "@/lib/ui";
+import { btnOutline, btnPrimary } from "@/lib/ui";
 
 type Tab = "saved" | "plans";
 
@@ -22,11 +23,11 @@ export default function MyTrips() {
 
 export function MyTripsSkeleton() {
   return (
-    <div className="mt-8 animate-pulse space-y-4" aria-hidden="true">
-      <div className="h-12 w-72 rounded-full bg-sand" />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-10 animate-pulse" aria-hidden="true">
+      <div className="h-10 w-64 border-b border-line" />
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-80 rounded-3xl bg-sand" />
+          <div key={i} className="aspect-[4/3] rounded-xl bg-mist" />
         ))}
       </div>
     </div>
@@ -58,7 +59,7 @@ function MyTripsContent() {
 
   return (
     <>
-      <div role="tablist" aria-label="내 여행 보기" className="mt-8 inline-flex rounded-full border border-line bg-surface p-1">
+      <div role="tablist" aria-label="내 여행 보기" className="mt-10 flex gap-8 border-b border-line">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -68,10 +69,10 @@ function MyTripsContent() {
             aria-selected={tab === t.id}
             aria-controls={`panel-${t.id}`}
             onClick={() => setTab(t.id)}
-            className="flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-black text-muted transition focus-visible:outline-2 focus-visible:outline-coral aria-selected:bg-ink aria-selected:text-white"
+            className="-mb-px flex items-center gap-2 border-b-2 border-transparent pb-3.5 text-[17px] font-semibold text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-ink aria-selected:border-ink aria-selected:text-ink"
           >
             {t.label}
-            <span className="rounded-full bg-sand px-2 text-xs text-ink">{t.count}</span>
+            <span className="text-[15px] font-medium text-muted tabular-nums">{t.count}</span>
           </button>
         ))}
       </div>
@@ -94,9 +95,9 @@ function SavedPanel({ slugs }: { slugs: string[] }) {
   if (slugs.length === 0) {
     return (
       <Empty
-        emoji="🤍"
+        icon={Heart}
         title="아직 찜한 여행지가 없어요"
-        body="취향 테스트 결과나 여행지 목록에서 마음에 드는 곳의 🤍를 눌러 보세요."
+        body="여행지 사진의 하트를 누르면 여기에 모여요. 2곳 이상 찜하면 나란히 비교할 수 있어요."
       />
     );
   }
@@ -109,23 +110,25 @@ function SavedPanel({ slugs }: { slugs: string[] }) {
 
   return (
     <>
-      <div className="rounded-3xl bg-teal-soft px-5 py-4 text-sm font-semibold text-teal-ink">
-        ⚖️ 비교하고 싶은 여행지를 <strong>2~{MAX_COMPARE}곳</strong> 고르면 아래에 비교표가 나와요. (
-        {selected.length}/{MAX_COMPARE})
-      </div>
+      <p className="text-[15px] text-ink-soft">
+        비교하고 싶은 여행지를 2~{MAX_COMPARE}곳 골라 보세요.{" "}
+        <span className="text-muted tabular-nums">
+          ({selected.length}/{MAX_COMPARE})
+        </span>
+      </p>
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {slugs.map((slug) => {
           const d = DESTINATION_BY_SLUG.get(slug)!;
           const isPicked = selected.includes(slug);
           const full = !isPicked && selected.length >= MAX_COMPARE;
           return (
-            <div key={slug} className="flex flex-col gap-2">
+            <div key={slug}>
               <DestinationCard destination={d} />
               <label
-                className={`flex cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition has-focus-visible:outline-2 has-focus-visible:outline-coral ${
-                  isPicked ? "border-teal bg-teal text-white" : "border-line bg-surface hover:border-ink/30"
-                } ${full ? "cursor-not-allowed opacity-50" : ""}`}
+                className={`mt-4 flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-ink ${
+                  isPicked ? "border-ink bg-ink text-white" : "border-line hover:border-ink"
+                } ${full ? "cursor-not-allowed opacity-40" : ""}`}
               >
                 <input
                   type="checkbox"
@@ -134,7 +137,8 @@ function SavedPanel({ slugs }: { slugs: string[] }) {
                   disabled={full}
                   onChange={() => togglePick(slug)}
                 />
-                {isPicked ? "✓ 비교에 추가됨" : `${d.name} 비교에 추가`}
+                {isPicked && <Check aria-hidden="true" className="size-4" />}
+                {isPicked ? "비교 중" : `${d.name} 비교에 추가`}
               </label>
             </div>
           );
@@ -142,8 +146,8 @@ function SavedPanel({ slugs }: { slugs: string[] }) {
       </div>
 
       {selected.length >= 2 && (
-        <section aria-labelledby="compare-title" className="animate-rise mt-12">
-          <h2 id="compare-title" className="font-serif text-2xl font-black">
+        <section aria-labelledby="compare-title" className="animate-fade-up mt-16">
+          <h2 id="compare-title" className="text-2xl font-bold">
             한눈에 비교하기
           </h2>
           <CompareTable slugs={selected} />
@@ -161,7 +165,7 @@ function PlansPanel() {
   if (trips.length === 0) {
     return (
       <Empty
-        emoji="🗓️"
+        icon={CalendarPlus}
         title="아직 여행 계획이 없어요"
         body="여행지 상세 페이지나 비교표에서 '여행 계획 만들기'를 누르면 예산 계산기와 준비물 체크리스트가 생겨요."
       />
@@ -177,19 +181,17 @@ function PlansPanel() {
   );
 }
 
-function Empty({ emoji, title, body }: { emoji: string; title: string; body: string }) {
+function Empty({ icon: Icon, title, body }: { icon: LucideIcon; title: string; body: string }) {
   return (
-    <div className="rounded-3xl border border-dashed border-line bg-surface px-6 py-16 text-center">
-      <p className="text-5xl" aria-hidden="true">
-        {emoji}
-      </p>
-      <p className="mt-4 text-xl font-black">{title}</p>
-      <p className="mx-auto mt-2 max-w-md text-muted">{body}</p>
+    <div className="rounded-xl bg-mist px-6 py-20 text-center">
+      <Icon aria-hidden="true" className="mx-auto size-8 text-muted" strokeWidth={1.5} />
+      <p className="mt-4 text-xl font-bold">{title}</p>
+      <p className="mx-auto mt-2 max-w-md text-ink-soft">{body}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/quiz" className={btnAccent}>
+        <Link href="/quiz" className={btnPrimary}>
           취향 테스트 하기
         </Link>
-        <Link href="/destinations" className={btnSecondary}>
+        <Link href="/destinations" className={btnOutline}>
           여행지 둘러보기
         </Link>
       </div>
