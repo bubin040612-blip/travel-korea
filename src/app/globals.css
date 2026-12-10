@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* 색상·글꼴 토큰. 컴포넌트에서는 bg-paper, text-ink, bg-coral 처럼 이름으로 씁니다. */
+@theme {
+  --color-paper: #f7f4ee;
+  --color-sand: #efe8dc;
+  --color-surface: #ffffff;
+  --color-ink: #12263a;
+  --color-ink-soft: #2b4257;
+  --color-muted: #5d6c78;
+  --color-line: #e4ddd1;
+  --color-coral: #ff6b4a;
+  --color-coral-ink: #c2410c;
+  --color-coral-soft: #ffe8e0;
+  --color-teal: #0f9d94;
+  --color-teal-ink: #0b6f69;
+  --color-teal-soft: #dbf3f0;
+  --color-gold: #f5b83d;
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif-kr), "AppleMyungjo", "Batang", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all; /* 한국어 단어 중간에서 줄바꿈하지 않기 */
+}
+
+::selection {
+  background: var(--color-coral-soft);
+}
+
+/* 모바일에서 가로로 넘기는 필터 줄: 스크롤바는 숨기고 스와이프만 */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 엽서 카드에 깔리는 은은한 빛 */
+.postcard-glow {
+  background-image:
+    radial-gradient(120% 80% at 85% 0%, rgb(255 255 255 / 0.35), transparent 55%),
+    radial-gradient(80% 60% at 0% 100%, rgb(0 0 0 / 0.18), transparent 60%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise,
+  .animate-float {
+    animation: none;
+  }
+}
