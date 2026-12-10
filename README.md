@@ -4,6 +4,7 @@
 **1박 2일 코스 · 여행지 비교 · 예산 계산 · 준비물 체크리스트**까지 한 번에 준비할 수 있는 웹 서비스입니다.
 
 - 배포 주소: ✏️ (Vercel 배포 후 입력)
+- GitHub: https://github.com/bubin040612-blip/travel-korea
 - 기획 문서: [PRD.md](PRD.md) · AI 개발 보고서: [AI_REPORT.md](AI_REPORT.md)
 
 ## 주요 기능

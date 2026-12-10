@@ -2,7 +2,7 @@
 
 - 작성자: ✏️ 이름 (학번)
 - 배포 주소: ✏️ (Vercel 배포 후 입력)
-- GitHub 저장소: ✏️ (저장소 생성 후 입력)
+- GitHub 저장소: https://github.com/bubin040612-blip/travel-korea
 
 ## 1. 제품 개요 (Product Overview)
 
