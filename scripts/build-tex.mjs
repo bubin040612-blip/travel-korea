@@ -234,7 +234,7 @@ const preamble = String.raw`% Travel Korea (트레블코리아) - PRD and AI-Ass
 % Overleaf: 왼쪽 위 Menu → Compiler 를 XeLaTeX 로 바꾼 뒤 Recompile 하세요.
 % 이 파일은 저장소의 scripts/build-tex.mjs 가 PRD.md, AI_REPORT.md 로 만든 것입니다.
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm]{geometry}
 \usepackage{iftex}
 \usepackage{kotex}
 \ifXeTeX
@@ -260,15 +260,15 @@ const preamble = String.raw`% Travel Korea (트레블코리아) - PRD and AI-Ass
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Travel Korea - PRD and AI-Assisted Development Report}}
 
-\linespread{1.25}
+\linespread{1.15}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{0.35em}
 \setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.6em}
 \titleformat{\section}{\sffamily\bfseries\large}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{1.6em}{0.6em}
-\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
-\renewcommand{\arraystretch}{1.3}
+\titlespacing*{\section}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+\renewcommand{\arraystretch}{1.2}
 \setlength{\LTpre}{4pt}
 \setlength{\LTpost}{8pt}
 `;
