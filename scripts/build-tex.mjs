@@ -233,7 +233,7 @@ function convert(md, first) {
 const preamble = String.raw`% Travel Korea (트레블코리아) - PRD and AI-Assisted Development Report
 % Overleaf: 왼쪽 위 Menu → Compiler 를 XeLaTeX 로 바꾼 뒤 Recompile 하세요.
 % 이 파일은 저장소의 scripts/build-tex.mjs 가 PRD.md, AI_REPORT.md 로 만든 것입니다.
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm]{geometry}
 \usepackage{iftex}
 \usepackage{kotex}
