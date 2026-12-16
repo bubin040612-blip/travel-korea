@@ -1,9 +1,11 @@
 // PRD.md + AI_REPORT.md → submission/PRD_and_AI_Report.pdf
 // 실행: node scripts/build-pdf.mjs
+// 작성자 이름·학번은 공개 저장소에 올리지 않으려고 문서에 적지 않았습니다.
+// submission/author.txt (git에 올라가지 않는 폴더)에 "이름 (학번)"을 적어 두면 PDF에만 작성자로 들어갑니다.
 // 외부 패키지 없이, 이 문서들에 쓰인 마크다운 문법만 HTML로 바꾼 뒤
 // 설치된 Edge(또는 Chrome)의 헤드리스 모드로 PDF를 인쇄합니다.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
@@ -127,8 +129,14 @@ a { color: #c2410c; text-decoration: none; }
 .doc + .doc { break-before: page; }
 `;
 
+// 제목 바로 아래 정보 목록의 맨 앞에 "작성자" 줄을 넣습니다.
+const authorFile = join(outDir, "author.txt");
+const author = existsSync(authorFile) ? readFileSync(authorFile, "utf8").trim() : "";
+if (!author) console.log("참고: submission/author.txt 가 없어 PDF에 작성자 줄을 넣지 않았습니다.");
+const withAuthor = (md) => (author ? md.replace(/^- /m, `- 작성자: ${author}\n- `) : md);
+
 const body = sources
-  .map((f) => `<section class="doc">${markdownToHtml(readFileSync(join(root, f), "utf8"))}</section>`)
+  .map((f) => `<section class="doc">${markdownToHtml(withAuthor(readFileSync(join(root, f), "utf8")))}</section>`)
   .join("");
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>트레블코리아 — PRD & AI 개발 보고서</title><style>${css}</style></head><body>${body}</body></html>`;
 
@@ -150,6 +158,7 @@ if (!browser) {
   process.exit(1);
 }
 
+const started = Date.now();
 const profile = mkdtempSync(join(tmpdir(), "pdf-profile-"));
 try {
   execFileSync(browser, [
@@ -157,6 +166,16 @@ try {
     `--user-data-dir=${profile}`, `--print-to-pdf=${pdfPath}`, pathToFileURL(htmlPath).href,
   ], { stdio: "ignore", timeout: 60_000 });
 } finally {
-  rmSync(profile, { recursive: true, force: true });
+  // Edge 실행 파일이 PDF를 다 쓰기 전에 끝날 때가 있어, 새 PDF가 생길 때까지 최대 30초 기다립니다.
+  const isFresh = () => existsSync(pdfPath) && statSync(pdfPath).mtimeMs >= started;
+  for (let i = 0; i < 60 && !isFresh(); i++) await new Promise((r) => setTimeout(r, 500));
+  // Edge가 임시 프로필 폴더를 잠깐 더 쓰고 있을 수 있어, 지우지 못해도 PDF 생성은 계속합니다.
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  } catch {}
+}
+if (!existsSync(pdfPath) || statSync(pdfPath).mtimeMs < started) {
+  console.log("PDF를 만들지 못했습니다. " + htmlPath + " 를 브라우저로 열어 PDF로 인쇄하세요.");
+  process.exit(1);
 }
 console.log(`PDF 생성: ${pdfPath}`);

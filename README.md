@@ -50,7 +50,7 @@ npm run dev
 | `npm run build` | 배포용 빌드 (상세 페이지 20개 포함 29개 페이지를 미리 생성) |
 | `npm run start` | 빌드한 결과를 실행 |
 | `npm run lint` | 코드 검사 (ESLint) |
-| `node scripts/build-pdf.mjs` | PRD.md + AI_REPORT.md를 제출용 PDF로 변환 (`submission/` 폴더) |
+| `node scripts/build-pdf.mjs` | PRD.md + AI_REPORT.md를 제출용 PDF로 변환 (`submission/` 폴더). `submission/author.txt`에 적은 작성자 정보는 PDF에만 들어가고 저장소에는 올라가지 않음 |
 
 ## 폴더 구조
 
