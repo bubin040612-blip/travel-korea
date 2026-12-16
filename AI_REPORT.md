@@ -22,7 +22,7 @@ I chose the topic and the name, made the repository public, and decided the desi
 
 ## 3. Representative Prompts
 
-I wrote the prompts in Korean. They are shown below translated into English and lightly edited for readability, without changing what I asked for.
+I wrote the first two prompts in Korean. They are shown below translated into English and lightly edited for readability, without changing what I asked for. The third is quoted exactly as I typed it.
 
 ### 3.1 Changing the topic
 
@@ -36,11 +36,11 @@ The AI first suggested improving my earlier food recommendation site, but I had 
 
 The first version used color-gradient cards and emoji instead of photos. The AI compared 10–18 freely licensed Wikimedia Commons photos per destination and chose one for each, searching again by landmark name when the results were unrelated. It resized the photos to 1920px and added the author and license to each photo and on a `/credits` page. It also simplified the design to a white background, one accent color, the Pretendard font, and lucide icons, and made the quiz's scenery and interest questions photo-based.
 
-### 3.3 Checking the documents against the assignment
+### 3.3 Testing on a phone-sized screen
 
-> The document is too long; it comes out to 14 pages. Check whether the assignment sets a length limit, and review whether there is too much optional content beyond the required items.
+> Test every page of the deployed site on a phone-sized screen, and fix any layout or usability problems you find.
 
-When the Overleaf version of these documents came out at 14 pages, I asked the AI to compare them with the assignment. It found no page limit, but noted that the assignment asks for a "clear and concise" PRD and a "short" AI report, and listed the sections that were not required (non-functional requirements, out of scope, acceptance criteria, detailed test results) and the parts beyond the minimum (5 prompts where 3 are required, a 10-row change table). After I approved the plan, it removed or condensed those parts while keeping every required item, and the submission PDF went from 12 to 8 pages.
+The AI opened every page of the deployed site in the built-in browser at 375px, went through the quiz, saving, comparison, and trip-plan flows, and measured tap targets and input font sizes. It found five problems. Pressing "Retake the quiz" (테스트 다시 하기) at the bottom of the results left the first question above the screen, so the page looked blank. The comparison table had a fixed 600px width, so only one of two places was visible without scrolling sideways. The sort menu used 14px text, which makes iPhones zoom in when it is tapped. Several links were only 17–20px tall, and one budget legend label broke across two lines. The AI made the quiz scroll to the top on every step, put each comparison label on its own row on phones so that 2–3 places fit side by side, and fixed the other three problems, then checked the same flows again at 375px and 1280px.
 
 ## 4. What Was Modified or Improved
 
