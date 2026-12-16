@@ -24,26 +24,26 @@ I chose the topic and the name, made the repository public, and decided the desi
 
 The prompts are quoted exactly as I typed them in Korean, followed by an English translation.
 
-### 3.1 Analyzing the assignment
-
-> (과제 PDF 첨부) 이게 과제인데 만점 받을수있게 해주라 부탁해.
-> English: (Assignment PDF attached) This is the assignment. Please help me get full marks.
-
-The AI summarized the grading weights (PRD 40%, website 45%, report 15%), the required submissions, and conditions such as "at least three pages" and "the website must match the PRD" into a checklist, which guided the rest of the work.
-
-### 3.2 Changing the topic
+### 3.1 Changing the topic
 
 > 오늘 뭐먹지는 저번에 한거잖아. 이거보다 훨씬 퀄리티 높게 travel recommendation이나 그런거로 해주라 과제 파일에 쓰여있는거 중에서 가장 좋은거로
 > English: We already did "What should I eat today" last time. Make something much higher quality, like a travel recommendation, the best one among the examples in the assignment file.
 
 The AI first suggested improving my earlier food recommendation site, but I had already done that topic, so I had it switch to a travel recommendation service, one of the assignment's examples. It proposed a flow from a taste quiz to reasons, comparison, and planning, wrote the PRD first, and then built the 5 pages in the order of the feature list (F1–F14).
 
-### 3.3 Adding real photos and improving the design
+### 3.2 Adding real photos and improving the design
 
 > 근데 들어가보니까 여행지사진이없던데 실제 사진들 넣어서 웹사이트 더 발전시켜주라..그리고 너무 AI가만든거같아 실제 웹사이트처럼 고급지게 깔끔하게 만들어줘
 > English: When I opened the site, there were no destination photos. Please add real photos and improve the website. Also, it looks too much like AI made it. Make it premium and clean like a real website.
 
 The first version used color-gradient cards and emoji instead of photos. The AI compared 10–18 freely licensed Wikimedia Commons photos per destination and chose one for each, searching again by landmark name when the results were unrelated. It resized the photos to 1920px and added the author and license to each photo and on a `/credits` page. It also simplified the design to a white background, one accent color, the Pretendard font, and lucide icons, and made the quiz's scenery and interest questions photo-based.
+
+### 3.3 Checking the documents against the assignment
+
+> 너무긴데 14페이지 나와. 과제 안내에 분량제한은 없었나? 그리고 필수내용말고 부가적인거 너무 많진않은지 확인좀
+> English: It's too long, it comes out to 14 pages. Was there no length limit in the assignment instructions? Also check whether there is too much extra content beyond what is required.
+
+When the Overleaf version of these documents came out at 14 pages, I asked the AI to compare them with the assignment. It found no page limit, but noted that the assignment asks for a "clear and concise" PRD and a "short" AI report, and listed the sections that were not required (non-functional requirements, out of scope, acceptance criteria, detailed test results) and the parts beyond the minimum (5 prompts where 3 are required, a 10-row change table). After I approved the plan, it removed or condensed those parts while keeping every required item, and the submission PDF went from 12 to 8 pages.
 
 ## 4. What Was Modified or Improved
 
