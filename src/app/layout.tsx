@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <ul className="mt-3 space-y-2 text-sm text-muted">
                   {group.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="hover:text-ink">
+                      <Link href={l.href} className="-my-1 inline-block py-1 hover:text-ink">
                         {l.label}
                       </Link>
                     </li>

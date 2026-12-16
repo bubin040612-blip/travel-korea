@@ -168,7 +168,7 @@ export default function Explorer() {
           <select
             value={sort}
             onChange={(e) => setSortChoice(e.target.value as Sort)}
-            className="h-10 rounded-lg border border-line bg-canvas px-3 text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-ink"
+            className="h-10 rounded-lg border border-line bg-canvas px-3 text-base font-medium text-ink focus-visible:outline-2 focus-visible:outline-ink sm:text-sm"
           >
             <option value="match" disabled={!quizDone}>
               취향 매칭순{quizDone ? "" : " (테스트 후 가능)"}

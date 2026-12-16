@@ -193,7 +193,7 @@ export default function HomePage() {
               <ul className="mt-3 space-y-2">
                 {DESTINATIONS.filter((d) => d.region === region).map((d) => (
                   <li key={d.slug}>
-                    <Link href={`/destinations/${d.slug}`} className="font-medium hover:text-accent">
+                    <Link href={`/destinations/${d.slug}`} className="-my-1 inline-block py-1 pr-3 font-medium hover:text-accent">
                       {d.name}
                     </Link>
                   </li>
@@ -227,7 +227,10 @@ function SectionHeader({ title, href, linkLabel }: { title: string; href: string
   return (
     <div className="flex items-end justify-between gap-4">
       <h2 className={sectionTitle}>{title}</h2>
-      <Link href={href} className="inline-flex shrink-0 items-center gap-1 text-[15px] font-medium text-muted hover:text-ink">
+      <Link
+        href={href}
+        className="-my-2 inline-flex shrink-0 items-center gap-1 py-2 text-[15px] font-medium text-muted hover:text-ink"
+      >
         {linkLabel}
         <ArrowRight aria-hidden="true" className="size-4" />
       </Link>

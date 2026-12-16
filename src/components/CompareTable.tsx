@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import DestinationPhoto from "@/components/DestinationPhoto";
 import PlanButton from "@/components/PlanButton";
 import { BUDGET_LABELS, DESTINATION_BY_SLUG, TRANSIT_LABELS, type Destination } from "@/data/destinations";
@@ -46,17 +46,32 @@ export default function CompareTable({ slugs }: { slugs: string[] }) {
     { label: "대표 먹거리", cells: list.map((d) => d.foods.join(", ")) },
   ];
 
+  rows.push({
+    label: "결정했다면",
+    cells: list.map((d) => (
+      // 휴대폰에서는 칸이 좁으므로 버튼을 칸 너비에 맞추고 글자가 줄바꿈되도록 합니다.
+      <PlanButton
+        key={d.slug}
+        slug={d.slug}
+        small
+        className="max-sm:h-auto max-sm:min-h-9 max-sm:w-full max-sm:px-2 max-sm:py-1.5 max-sm:whitespace-normal"
+      />
+    )),
+  });
+
+  // 휴대폰에서는 항목 이름 칸을 없애고 각 항목 이름을 값 위에 한 줄로 따로 보여 줍니다.
+  // 그래야 2~3곳이 가로 스크롤 없이 한 화면에 나란히 들어갑니다.
   return (
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[600px] table-fixed border-collapse text-[15px]">
+      <table className="w-full table-fixed border-collapse text-[15px] sm:min-w-[600px]">
         <caption className="sr-only">선택한 여행지 비교표. 가장 좋은 값은 굵게 표시됩니다.</caption>
         <thead>
           <tr>
-            <th scope="col" className="w-32 pb-4 text-left align-bottom text-sm font-medium text-muted">
+            <th scope="col" className="hidden w-32 pb-4 text-left align-bottom text-sm font-medium text-muted sm:table-cell">
               항목
             </th>
             {list.map((d) => (
-              <th key={d.slug} scope="col" className="px-4 pb-4 text-left align-bottom font-normal">
+              <th key={d.slug} scope="col" className="px-1.5 pb-4 text-left align-bottom font-normal sm:px-4">
                 <Header d={d} />
               </th>
             ))}
@@ -64,28 +79,28 @@ export default function CompareTable({ slugs }: { slugs: string[] }) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.label} className="border-t border-line">
-              <th scope="row" className="py-4 pr-4 text-left text-sm font-medium text-muted">
-                {row.label}
-              </th>
-              {row.cells.map((c, i) => (
-                <td key={i} className={`px-4 py-4 ${row.best?.[i] ? "font-bold text-accent" : "text-ink-soft"}`}>
-                  {c}
-                  {row.best?.[i] && <span className="sr-only"> (가장 좋음)</span>}
-                </td>
-              ))}
-            </tr>
+            <Fragment key={row.label}>
+              <tr className="border-t border-line sm:hidden">
+                <th colSpan={list.length} className="px-1.5 pt-4 text-left text-sm font-medium text-muted">
+                  {row.label}
+                </th>
+              </tr>
+              <tr className="sm:border-t sm:border-line">
+                <th scope="row" className="hidden py-4 pr-4 text-left text-sm font-medium text-muted sm:table-cell">
+                  {row.label}
+                </th>
+                {row.cells.map((c, i) => (
+                  <td
+                    key={i}
+                    className={`px-1.5 pt-1.5 pb-4 align-top sm:px-4 sm:py-4 sm:align-middle ${row.best?.[i] ? "font-bold text-accent" : "text-ink-soft"}`}
+                  >
+                    {c}
+                    {row.best?.[i] && <span className="sr-only"> (가장 좋음)</span>}
+                  </td>
+                ))}
+              </tr>
+            </Fragment>
           ))}
-          <tr className="border-t border-line">
-            <th scope="row" className="py-4 pr-4 text-left text-sm font-medium text-muted">
-              결정했다면
-            </th>
-            {list.map((d) => (
-              <td key={d.slug} className="px-4 py-4">
-                <PlanButton slug={d.slug} small />
-              </td>
-            ))}
-          </tr>
         </tbody>
       </table>
     </div>

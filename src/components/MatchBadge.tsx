@@ -16,7 +16,7 @@ export default function MatchBadge({ slug }: { slug: string }) {
 
   if (!answers) {
     return (
-      <Link href="/quiz" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
+      <Link href="/quiz" className="-my-2 inline-flex items-center gap-1 py-2 text-sm font-medium text-muted hover:text-ink">
         취향 테스트로 나와 잘 맞는지 확인하기
         <ArrowRight aria-hidden="true" className="size-4" />
       </Link>

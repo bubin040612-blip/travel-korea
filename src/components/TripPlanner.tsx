@@ -183,11 +183,13 @@ function BudgetCalculator({ trip, set }: { trip: Trip; set: SetTrip }) {
                 <span key={p.key} className={`${p.color} h-full`} style={{ width: `${(p.value / b.total) * 100}%` }} />
               ))}
             </div>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-white/80 sm:grid-cols-4">
+            {/* 휴대폰에서는 한 줄에 하나씩 (금액은 오른쪽 정렬), 넓은 화면에서는 4칸으로 */}
+            <ul className="mt-3 grid gap-y-1.5 text-[13px] text-white/80 sm:grid-cols-4 sm:gap-x-4">
               {parts.map((p) => (
-                <li key={p.key} className="flex items-center gap-1.5">
+                <li key={p.key} className="flex items-center gap-1.5 whitespace-nowrap">
                   <span className={`${p.color} size-2 rounded-full`} aria-hidden="true" />
-                  {p.label} <span className="tabular-nums">{won(p.value)}</span>
+                  {p.label}
+                  <span className="ml-auto tabular-nums sm:ml-0">{won(p.value)}</span>
                 </li>
               ))}
             </ul>

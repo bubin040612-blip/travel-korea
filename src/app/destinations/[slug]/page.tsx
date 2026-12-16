@@ -55,7 +55,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/10" />
         <div className={`${container} relative flex h-full flex-col justify-end pb-10 text-white sm:pb-14`}>
           <nav aria-label="현재 위치" className="text-sm text-white/80">
-            <Link href="/destinations" className="hover:text-white hover:underline">
+            <Link href="/destinations" className="-my-1.5 inline-block py-1.5 hover:text-white hover:underline">
               여행지
             </Link>
             <span aria-hidden="true" className="mx-1.5">

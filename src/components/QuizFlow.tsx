@@ -19,6 +19,12 @@ export default function QuizFlow() {
   const [step, setStep] = useState<number | null>(null); // null = 시작 화면
   const [draft, setDraft] = useState<Draft>({});
 
+  // 화면이 바뀔 때마다 맨 위로 올립니다. 그대로 두면 휴대폰에서 진행 표시와 질문이 화면 위로 가려집니다.
+  function goTo(next: number | null) {
+    setStep(next);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   // 테스트를 진행 중이 아니고 저장된 답변이 있으면 결과를 보여 줍니다.
   if (step === null && hydrated && saved) {
     return (
@@ -27,14 +33,14 @@ export default function QuizFlow() {
         onRetake={() => {
           clear();
           setDraft({});
-          setStep(0);
+          goTo(0);
         }}
       />
     );
   }
 
   if (step === null) {
-    return <Intro onStart={() => setStep(0)} />;
+    return <Intro onStart={() => goTo(0)} />;
   }
 
   const question = QUESTIONS[step];
@@ -44,12 +50,11 @@ export default function QuizFlow() {
     const next = { ...draft, [question.key]: value };
     setDraft(next);
     if (step! + 1 < total) {
-      setStep(step! + 1);
+      goTo(step! + 1);
     } else {
       save(next as Answers); // 마지막 질문 → 저장하면 결과 화면으로
-      setStep(null);
+      goTo(null);
     }
-    window.scrollTo({ top: 0 });
   }
 
   return (
@@ -57,7 +62,7 @@ export default function QuizFlow() {
       <div className="flex items-center justify-between">
         <button
           type="button"
-          onClick={() => (step === 0 ? setStep(null) : setStep(step - 1))}
+          onClick={() => goTo(step === 0 ? null : step - 1)}
           className={`${btnText} -ml-2`}
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
