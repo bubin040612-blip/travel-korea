@@ -1,127 +1,115 @@
-# AI 활용 개발 보고서
+# AI-Assisted Development Report
 
-- 프로젝트: 트레블코리아 (취향 테스트 기반 국내 여행지 추천 서비스)
-- 최종 배포 주소(Vercel): https://travel-korea-two.vercel.app
-- GitHub 저장소: https://github.com/bubin040612-blip/travel-korea
+- Project: Travel Korea (트레블코리아), a travel recommendation service
+- Final deployment URL (Vercel): https://travel-korea-two.vercel.app
+- GitHub repository: https://github.com/bubin040612-blip/travel-korea
 
-## 1. 사용한 AI 도구
+## 1. AI Tools Used
 
-이 프로젝트에는 Anthropic의 **Claude Code**(Claude 데스크톱 앱의 Code 탭, Claude Opus 5.5 모델)를 사용했다.
-Claude Code는 대화로 답변만 하는 도구가 아니라, 내 컴퓨터의 프로젝트 폴더에서 파일을 직접 만들고 고치며
-터미널 명령을 실행하고, 앱 안의 브라우저로 사이트를 열어 동작을 확인할 수 있는 코딩 도구다.
-그래서 코드 작성뿐 아니라 테스트와 배포 준비까지 같은 도구 안에서 진행했다.
+I used Anthropic's **Claude Code** (the Code tab of the Claude desktop app, with the Claude Opus 5.5 model) for this project. Claude Code does more than answer questions in a chat. It creates and edits files in the project folder on my computer, runs terminal commands, and opens the site in a browser inside the app to check how it works. Because of this, writing code, testing, and preparing the deployment were all done with the same tool.
 
-## 2. AI에게 도움을 받은 작업
+## 2. Tasks the AI Helped With
 
-작업은 기획, 구현, 테스트, 배포·문서화 순서로 진행했고, 단계마다 AI에게 맡긴 일은 다음과 같다.
+The work went through planning, implementation, testing, and deployment and documentation. The tasks given to the AI at each stage were as follows.
 
-| 단계 | AI에게 맡긴 작업 |
+| Stage | Tasks given to the AI |
 |---|---|
-| 기획 | 과제 요구사항과 평가 기준 정리, PRD 초안 작성, 여행지 20곳의 소개·명소·먹거리·1박 2일 코스 정리 |
-| 구현 | Next.js 페이지와 컴포넌트 작성, 취향 테스트 점수 계산, 찜·비교·예산 계산기·체크리스트 기능 |
-| 사진·디자인 | 자유 라이선스 여행지 사진 검색과 선별, 사진 용량 줄이기, 전체 화면 디자인 |
-| 테스트 | 브라우저에서 PC·모바일 화면 확인, 기능 테스트, 발견한 버그 수정 |
-| 배포·문서 | 개발 환경 오류 해결, GitHub·Vercel 배포 방법 안내, README와 보고서 초안, 제출용 PDF 작성 |
+| Planning | Summarizing the assignment requirements and grading criteria, drafting the PRD, writing the introduction, attractions, food, and 2-day itinerary for the 20 destinations |
+| Implementation | Writing the Next.js pages and components, the quiz scoring, and the save, compare, budget calculator, and checklist features |
+| Photos and design | Finding and selecting freely licensed destination photos, reducing their file size, redesigning every screen |
+| Testing | Checking PC and mobile layouts in the browser, testing features, fixing the bugs it found |
+| Deployment and documents | Fixing development environment errors, guiding the GitHub and Vercel deployment, drafting the README and this report in Korean and translating them into English, building the submission PDF |
 
-서비스 주제와 이름, 저장소 공개 여부, 디자인 수정 방향은 내가 정했다. GitHub·Vercel 로그인과 Vercel 프로젝트 생성도
-직접 했다. 첫 배포 후에는 사이트를 직접 사용해 보고 여행지 사진이 없고 디자인이 어색하다는 문제를 찾아 수정을 요청했다.
-또 공개 저장소에 이름과 학번이 올라가지 않도록, 작성자 정보는 제출용 PDF에만 넣기로 했다.
+I decided the service topic and name, whether the repository is public, and the direction of the design changes. I also logged in to GitHub and Vercel and created the Vercel project myself. After the first deployment, I used the site myself, found that it had no destination photos and that the design looked awkward, and asked for changes. I also decided to keep my name and student ID out of the public repository and to put the author information only in the submission PDF.
 
-## 3. 대표 프롬프트
+## 3. Representative Prompts
 
-실제로 입력한 프롬프트를 고치지 않고 그대로 옮겼다.
+The prompts below are copied exactly as I typed them in Korean, followed by an English translation.
 
-### 3.1 과제 분석
+### 3.1 Analyzing the assignment
 
 > (과제 PDF 첨부) 이게 과제인데 만점 받을수있게 해주라 부탁해.
+> English: (Assignment PDF attached) This is the assignment. Please help me get full marks.
 
-과제 PDF를 주고 평가 기준에 맞춰 무엇을 해야 하는지 정리하게 했다. AI는 PRD(40%), 웹사이트(45%), AI 보고서(15%)의
-평가 항목과 제출물(PRD PDF, GitHub, Vercel, README)을 정리하고, "3페이지 이상", "의미 있는 JavaScript 상호작용",
-"PRD와 웹사이트의 일치" 같은 조건을 확인 목록으로 만들었다. 이후 작업은 이 목록을 기준으로 진행했다.
+I gave the AI the assignment PDF and asked it to work out what had to be done according to the grading criteria. The AI summarized the grading items for the PRD (40%), website (45%), and AI report (15%) and the required submissions (PRD PDF, GitHub, Vercel, README), and turned conditions such as "at least three pages", "a meaningful JavaScript interaction", and "the website must match the PRD" into a checklist. The rest of the work followed this checklist.
 
-### 3.2 주제 변경
+### 3.2 Changing the topic
 
 > 오늘 뭐먹지는 저번에 한거잖아. 이거보다 훨씬 퀄리티 높게 travel recommendation이나 그런거로 해주라 과제 파일에 쓰여있는거 중에서 가장 좋은거로
+> English: We already did "What should I eat today" last time. Make something much higher quality, like a travel recommendation, the best one among the examples in the assignment file.
 
-AI는 처음에 예전에 만든 음식 추천 사이트를 보완하자고 제안했지만, 이미 해 본 주제여서 과제 예시 중 여행 추천 서비스로
-바꾸게 했다. AI는 여행지를 나열만 하는 대신 취향 테스트, 추천 이유, 비교, 여행 계획으로 이어지는 흐름을 제안했고,
-홈·취향 테스트·여행지 탐색·여행지 상세(20개)·내 여행의 5개 페이지로 구성했다. PRD를 먼저 작성한 뒤 기능 목록(F1~F14)
-순서에 맞춰 구현했다.
+At first the AI suggested improving a food recommendation site I had made before. Since I had already done that topic, I had it switch to a travel recommendation service, one of the examples in the assignment. Instead of only listing destinations, the AI proposed a flow from a taste quiz to recommendation reasons, comparison, and trip planning, and organized the site into 5 pages: Home, Quiz, Browse, Destination Details (20), and My Trips. The PRD was written first, and the features were then built in the order of the feature list (F1–F14).
 
-### 3.3 서비스 이름 변경
+### 3.3 Renaming the service
 
 > 사이트 이름 트레블코리아 로 해주라
+> English: Name the site 트레블코리아 (Travel Korea).
 
-처음 이름이었던 "어디갈래"를 "트레블코리아"로 바꾸게 했다. 로고, 브라우저 탭 제목, 푸터, PRD 제목이 함께 바뀌었다.
+I had the first name, "어디갈래" ("Where shall we go?"), changed to "트레블코리아". The logo, browser tab title, footer, and PRD title were updated together.
 
-### 3.4 개발 환경 오류 해결
+### 3.4 Fixing development environment errors
 
 > 터미널 왜 자꾸 오류나 / PATH에 추가해줘 / 이거 다른사람들도 볼수있게 만드려면 어케해
+> English: Why does the terminal keep showing errors? / Add it to PATH. / How do I make this so other people can see it?
 
-터미널에서 명령이 실행되지 않는 원인(PATH 설정, PowerShell 실행 정책)을 설명받고 PATH를 추가했다. 이어서 GitHub CLI
-설치와 로그인, GitHub 저장소 생성, Vercel 연결까지 배포 과정을 단계별로 안내받아 진행했다.
+The AI explained why commands were not running in the terminal (PATH settings and the PowerShell execution policy), and the PATH was updated. After that, I was guided step by step through the deployment: installing and logging in to the GitHub CLI, creating the GitHub repository, and connecting Vercel.
 
-### 3.5 실제 사진 추가와 디자인 개선
+### 3.5 Adding real photos and improving the design
 
 > 근데 들어가보니까 여행지사진이없던데 실제 사진들 넣어서 웹사이트 더 발전시켜주라..그리고 너무 AI가만든거같아 실제 웹사이트처럼 고급지게 깔끔하게 만들어줘
+> English: When I opened the site, there were no destination photos. Please add real photos and improve the website. Also, it looks too much like AI made it. Make it premium and clean like a real website.
 
-첫 배포 후 사이트에 들어가 보니 여행지 사진 대신 색 그라데이션 카드와 이모지가 쓰여 있어 실제 서비스처럼 보이지 않았다.
-그래서 실제 사진을 넣고 디자인을 정리해 달라고 요청했다.
+After the first deployment, I opened the site and saw color-gradient cards and emoji instead of destination photos, so it did not look like a real service. I therefore asked for real photos and a cleaner design.
 
-AI는 위키미디어 공용(Wikimedia Commons)에서 여행지마다 자유 라이선스 사진 후보를 10~18장씩 찾아 한 화면에 모아 비교한 뒤
-1장씩 골랐다. 엉뚱한 사진이 섞여 나온 강릉, 통영, 양양은 경포호, 동피랑, 의상대처럼 장소 이름으로 다시 검색했다.
-고른 사진은 가로 1920px로 줄여 프로젝트에 넣었다. 저작권 문제가 없도록 CC BY-SA, CC0, 공공누리 제1유형 사진만 사용했고,
-라이선스 조건에 따라 사진마다 저작자와 라이선스를 표시하고 사진 출처 페이지(`/credits`)를 따로 만들었다.
+The AI searched Wikimedia Commons for 10–18 freely licensed photo candidates per destination, compared them on one screen, and chose one for each place. For Gangneung, Tongyeong, and Yangyang, where unrelated photos came up, it searched again with landmark names such as Gyeongpoho Lake, Dongpirang, and Uisangdae. The chosen photos were resized to 1920px wide and added to the project. To avoid copyright problems, only CC BY-SA, CC0, and KOGL Type 1 photos were used. Following the license terms, each photo shows its author and license, and a separate photo credits page (`/credits`) was added.
 
-디자인은 흰 배경, 검은 글자, 포인트 색 한 가지로 단순하게 정리하고, 글꼴은 Pretendard, 아이콘은 lucide로 통일했다.
-홈 첫 화면에는 경주 동궁과 월지 사진을 크게 넣었고, 취향 테스트의 풍경·관심사 질문은 사진을 보고 고르도록 바꿨다.
+The design was simplified to a white background, black text, and one accent color, with Pretendard as the only font and lucide for all icons. A large photo of Donggung Palace and Wolji Pond in Gyeongju was placed at the top of the home page, and the scenery and interest questions in the quiz were changed so that users choose by looking at photos.
 
-## 4. AI 결과물에서 수정·개선한 부분
+## 4. What Was Modified or Improved
 
-AI가 처음 만든 결과에서 다음 문제를 찾아 고쳤다. 사진이 없고 디자인이 어색하다는 문제는 내가 배포된 사이트를 보고
-지적했고, 나머지는 AI가 브라우저로 테스트하는 과정에서 발견해 수정했다.
+The following problems in the AI's first results were found and fixed. I pointed out the missing photos and awkward design after looking at the deployed site; the AI found the other problems while testing in the browser and fixed them.
 
-| 항목 | 처음 결과의 문제 | 수정 내용 |
+| Item | Problem in the first result | Fix |
 |---|---|---|
-| 추천 점수 | 테마가 있는지 없는지만 비교해서 동점이 많았다. 친구·여름·바다·맛집·대중교통을 고르면 동점 처리 때문에 부산이 아니라 목포가 1위로 나왔다. | 여행지마다 테마를 잘 어울리는 순서로 적고, 앞쪽 테마일수록 점수를 더 주도록 바꿨다. 같은 답변에서 부산 96%, 통영 94%, 목포 93% 순으로 순위가 갈렸다. |
-| 낮은 매칭률 | 드문 조합(예: 혼자·겨울·야경·액티비티)을 고르면 1위도 55% 정도인데 아무 설명이 없었다. | 1위가 70% 미만이면 계절이나 이동 수단을 바꿔 보라는 안내를 보여 주도록 했다. |
-| 여행 계획 연결 | 상세 페이지에서 "여행 계획 만들기"를 누르면 내 여행 페이지의 찜 탭이 열려, 방금 만든 계획이 보이지 않았다. | 주소에 `?trip=계획번호`를 붙여 이동하고, 이 값을 읽어 여행 계획 탭을 열고 해당 계획으로 스크롤하도록 했다. |
-| 전체 디자인 | 그라데이션 카드와 이모지 때문에 실제 서비스보다 AI가 만든 사이트처럼 보였다. | 실제 사진 20장을 넣고 색, 글꼴, 아이콘을 단순하게 통일했다. |
-| 사진 선택 | 처음 고른 통영 사진(동피랑 벽화)이 카드로 보니 만화 그림처럼 보여 다른 사진과 어울리지 않았다. | 통영항 사진으로 바꿨다. |
-| 사진 설명 | 여수·춘천 사진에 다리 이름을 적었지만, 원본 사진 정보에서 다리 이름을 확인할 수 없었다. | 확인되지 않은 정보를 쓰지 않으려고 "밤바다와 다리 야경", "호반의 다리 풍경"처럼 보이는 그대로 적었다. |
-| 문장의 조사 | "친구과 함께", "경주은 이런 곳이에요"처럼 조사가 틀리게 나왔다. | 추천 이유 문구는 동행별로 따로 정하고, 여행지 이름 뒤에는 받침을 계산해 은/는, 을/를을 고르는 `josa()` 함수를 만들었다. |
-| 모바일 화면 | 필터 줄 아래에 회색 스크롤바가 보였고, 홈 제목의 마지막 글자 하나만 다음 줄로 넘어갔다. | 스크롤바를 숨기고, 제목을 줄이고 모바일 글자 크기를 조정했다. |
-| 비교표 | 글자 길이에 따라 열 너비가 달라져 사진 크기가 제각각이었다. | 표의 열 너비를 고정해 사진 크기를 맞췄다. |
-| 개인정보 | 문서에 이름과 학번을 적으면 공개 GitHub 저장소에도 그대로 올라갔다. | 저장소 문서에서는 작성자 칸을 빼고, 제출용 PDF를 만들 때만 작성자 정보를 넣도록 바꿨다. |
+| Recommendation score | The score only checked whether a theme was present, so there were many ties. With friends, summer, sea, food, and public transport, Mokpo came first instead of Busan because of how ties were broken. | Each destination's themes are now listed from the best match down, and themes listed earlier earn more points. With the same answers, the ranking became Busan 96%, Tongyeong 94%, Mokpo 93%. |
+| Low match rate | For rare combinations (e.g., alone, winter, night view, activity), even the top result was about 55%, with no explanation. | If the top match is below 70%, a message suggests changing the season or the transport. |
+| Link to the trip plan | Pressing "Create a trip plan" on a detail page opened the Saved tab of My Trips, so the new plan was not visible. | The link now adds `?trip=<plan id>` to the URL. The page reads this value, opens the Trip Plans tab, and scrolls to that plan. |
+| Overall design | Gradient cards and emoji made the site look AI-generated rather than like a real service. | Added 20 real photos and unified the colors, font, and icons. |
+| Photo choice | The first Tongyeong photo (a Dongpirang mural) looked like a cartoon on the card and did not fit with the other photos. | Replaced it with a photo of Tongyeong Port. |
+| Photo captions | The Yeosu and Chuncheon captions named specific bridges, but the names could not be confirmed from the original photo information. | To avoid unverified information, the captions now describe only what is visible: "night sea and bridge lights" (밤바다와 다리 야경) and "lakeside bridge view" (호반의 다리 풍경). |
+| Korean particles | Sentences used the wrong Korean particles, such as "친구과 함께" and "경주은 이런 곳이에요". | Wrote separate reason phrases for each companion type, and made a `josa()` function that checks whether a place name ends in a final consonant to choose the right particle (은/는, 을/를). |
+| Mobile layout | A gray scrollbar appeared under the filter row, and only the last character of the home heading wrapped to a second line. | Hid the scrollbar, shortened the heading, and adjusted the font size on mobile. |
+| Comparison table | Column widths changed with the length of the text, so the photos had different sizes. | Fixed the column widths so that all photos have the same size. |
+| Personal information | Writing my name and student ID in the documents would also publish them in the public GitHub repository. | Removed the author line from the repository documents; it is added only when the submission PDF is built. |
 
-## 5. 오류와 한계, 해결 방법
+## 5. Bugs, Errors, and Limitations
 
-### 5.1 개발 중 발생한 오류
+### 5.1 Errors during development
 
-| 오류 | 원인 | 해결 |
+| Error | Cause | Fix |
 |---|---|---|
-| 터미널에서 `claude`, `gh` 명령을 찾지 못함 | 설치 폴더가 PATH에 없었고, 이미 열려 있던 터미널은 바뀐 PATH를 반영하지 못했다. | 사용자 PATH에 설치 경로를 추가하고 새 터미널에서 실행했다. |
-| `npm.ps1`을 로드할 수 없다는 오류 | Windows PowerShell의 실행 정책이 스크립트 실행을 막았다. | 보안 설정은 바꾸지 않고 `npm.cmd`, `npx.cmd`로 실행했다. |
-| 사진 검색이 중간에 멈춤 | 짧은 시간에 요청을 많이 보내 위키미디어 API가 `429 Too Many Requests`로 거절했다. | 요청 사이에 간격을 두고, 거절되면 기다렸다가 다시 시도하게 했다. 받은 결과는 저장해 두고 이어서 검색했다. |
-| 배포 주소 혼동 | `travel-korea.vercel.app`은 다른 사람의 사이트였고, `travel-korea-yubin9.vercel.app`은 Vercel 로그인이 필요한 주소였다. | Vercel 화면에서 실제 공개 주소(`travel-korea-two.vercel.app`)를 확인하고, 로그인하지 않은 상태에서 접속되는지 검사했다. |
-| 제출용 PDF가 바로 갱신되지 않음 | PDF를 만드는 스크립트가 브라우저(Edge)가 파일을 다 쓰기 전에 끝났다. | 새 PDF 파일이 생길 때까지 기다린 뒤 끝나도록 스크립트를 고쳤다. |
+| The terminal could not find the `claude` and `gh` commands | The install folders were not in PATH, and terminals that were already open did not pick up the changed PATH. | Added the install paths to the user PATH and ran the commands in a new terminal. |
+| Error saying `npm.ps1` cannot be loaded | The Windows PowerShell execution policy blocked scripts. | Used `npm.cmd` and `npx.cmd` instead, without changing the security setting. |
+| The photo search stopped midway | Too many requests in a short time made the Wikimedia API refuse them with `429 Too Many Requests`. | Added a pause between requests and retried after waiting when a request was refused. Results already received were saved so that the search could continue. |
+| Confusion over the deployment URL | `travel-korea.vercel.app` was someone else's site, and `travel-korea-yubin9.vercel.app` required a Vercel login. | Found the real public URL (`travel-korea-two.vercel.app`) in the Vercel dashboard and confirmed that it opens without logging in. |
+| The submission PDF was not updated right away | The PDF script finished before the browser (Edge) had finished writing the file. | Changed the script to wait until the new PDF file appears. |
 
-### 5.2 한계
+### 5.2 Limitations
 
-1. 찜 목록과 여행 계획은 브라우저의 localStorage에만 저장되므로 다른 기기에서는 볼 수 없고, 브라우저 데이터를 지우면 사라진다. 로그인과 데이터베이스를 추가하면 해결할 수 있다.
-2. 여행지 정보는 직접 정리한 정적 데이터라 운영 시간이나 요금이 실제와 다를 수 있고, 실시간 가격이나 지도 기능은 없다.
-3. 예산 계산기의 기본 금액은 예시 값이므로 사용자가 직접 바꿔야 한다.
-4. 추천은 정해 둔 점수 규칙으로 계산하므로 사용자 후기나 인기도는 반영하지 않는다.
-5. 자유 라이선스 사진 중에서 골라야 해서 여행지마다 사진이 1장뿐이고, 계절이나 촬영 각도가 가장 좋은 사진이 아닐 수 있다.
+1. Saved places and trip plans are stored only in the browser's localStorage, so they cannot be seen on another device and are lost when browser data is cleared. Adding a login and a database would solve this.
+2. The destination information is static data prepared for this project, so opening hours and prices may differ from reality, and there are no real-time prices or maps.
+3. The default amounts in the budget calculator are only examples, so users need to change them.
+4. Recommendations come from fixed scoring rules, so they do not reflect user reviews or popularity.
+5. Because the photos had to be chosen from freely licensed images, each destination has only one photo, and it may not show the best season or angle.
 
-## 6. 테스트 결과
+## 6. Test Results
 
-구현 후 다음 항목을 확인했다. 브라우저 테스트는 Claude Code의 내장 브라우저로 진행했다.
+The following items were checked after implementation. Browser tests were run in Claude Code's built-in browser.
 
-- `npm run build`로 29개 페이지가 오류 없이 생성되었고, `npm run lint` 검사에서도 오류가 없었다.
-- 취향 테스트에서 친구·여름·바다·알차게·맛집·적당한 예산·대중교통을 고르면 부산 96%, 통영 94%, 목포 93% 순으로 추천되었다.
-- 여행지 탐색에서 바다 테마 필터를 걸면 11곳이 나왔고, 겨울·대중교통·제주 조건을 차례로 더하면 4곳, 2곳, 0곳으로 줄었다. 결과가 없을 때는 안내 문구가 나왔다.
-- 예산 계산기에 3명, 1박, 호텔, 1인 교통비 5만 원을 입력하면 총 780,000원, 1인 260,000원이 나와 직접 계산한 값과 같았다.
-- 찜, 비교표, 여행 계획, 체크리스트는 새로고침한 뒤에도 그대로 남아 있었다.
-- PC(1440px)와 모바일(375px) 화면에서 레이아웃이 깨지지 않았고, 브라우저 콘솔 오류도 없었다.
-- 배포 사이트에서 로그인 없이 모든 페이지(여행지 상세 20개, 사진 출처 페이지 포함)가 정상적으로 열렸고, 없는 주소는 404 페이지로 연결되었다.
+- `npm run build` generated 29 pages without errors, and `npm run lint` reported no errors.
+- In the quiz, choosing friends, summer, sea, see as much as possible, local food, moderate budget, and public transport recommended Busan 96%, Tongyeong 94%, and Mokpo 93%, in that order.
+- In Browse, the sea theme filter showed 11 places. Adding winter, public transport, and the Jeju region one at a time reduced the results to 4, 2, and 0. When there were no results, a message was shown.
+- In the budget calculator, entering 3 people, 1 night, a hotel, and KRW 50,000 of transport per person gave a total of KRW 780,000 and KRW 260,000 per person, the same as a manual calculation.
+- Saved places, the comparison table, trip plans, and the checklist all remained after a refresh.
+- The layout did not break on PC (1440px) or mobile (375px), and the browser console showed no errors.
+- On the deployed site, every page (including the 20 destination pages and the photo credits page) opened without a login, and an unknown URL led to the 404 page.

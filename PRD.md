@@ -1,168 +1,170 @@
-# PRD: 트레블코리아 — 취향 테스트로 찾는 국내 여행지 추천 서비스
+# PRD: Travel Korea (트레블코리아) — A Domestic Travel Recommendation Service Based on a Taste Quiz
 
-- 배포 주소: https://travel-korea-two.vercel.app
-- GitHub 저장소: https://github.com/bubin040612-blip/travel-korea
+- Deployment URL: https://travel-korea-two.vercel.app
+- GitHub repository: https://github.com/bubin040612-blip/travel-korea
 
-## 1. 제품 개요 (Product Overview)
+The website itself is in Korean because its target users are Korean domestic travelers. Where it helps to match this document with the site, the Korean UI label is given in parentheses.
 
-**한 줄 소개**: 7개의 질문에 답하면 국내 여행지 20곳 중 나와 가장 잘 맞는 곳을 매칭률과 이유와 함께 추천하고, 1박 2일 코스·예산·준비물까지 한 번에 계획할 수 있는 웹 서비스.
+## 1. Product Overview
 
-**해결하려는 문제**
-- 주말이나 방학에 "어디 가지?"를 정할 때, 검색하면 광고성 글과 정보가 너무 많아 오히려 결정이 어렵다.
-- 친구와 여행 갈 때 각자 원하는 것(바다 vs 맛집, 예산, 차 유무)이 달라 의견을 맞추기 힘들다.
-- 여행지를 정한 뒤에도 코스, 예산, 준비물을 여기저기 메모해 두다 보니 빠뜨리는 게 생긴다.
+**One-line summary**: After the user answers 7 questions, the service recommends the best-matching places among 20 destinations in Korea, with a match rate and the reasons for each recommendation. The user can then plan the trip in the same place with a 2-day itinerary, a budget calculator, and a packing checklist.
 
-**제공하는 가치**
-- **결정을 돕는 추천**: 취향 테스트 결과를 점수로 계산해 상위 3곳을 매칭률(%)과 "왜 추천했는지" 이유와 함께 보여 준다.
-- **비교하며 고르기**: 조건별 필터와 정렬로 여행지를 탐색하고, 찜한 곳을 최대 3곳까지 나란히 비교한다.
-- **바로 계획으로 연결**: 여행지마다 1박 2일 추천 코스를 제공하고, 예산 계산기와 준비물 체크리스트로 여행 계획을 완성한다.
-- 회원가입 없이 링크만 열면 PC와 휴대폰에서 바로 쓸 수 있다.
+**Problem**
+- When deciding where to go for a weekend or a school break, a web search returns so many ads and posts that deciding becomes harder.
+- When traveling with friends, each person wants something different (the sea or food, budget, car or no car), so agreeing on a place takes time.
+- Even after choosing a destination, the itinerary, budget, and packing list end up in different notes, and things get forgotten.
 
-## 2. 대상 사용자 (Target Users)
+**Value**
+- **Recommendations that help decide**: The quiz answers are turned into a score, and the top 3 destinations are shown with a match rate (%) and the reasons they were recommended.
+- **Compare before choosing**: Users browse destinations with filters and sorting, and compare up to 3 saved destinations side by side.
+- **Straight into planning**: Every destination has a 2-day itinerary, and the budget calculator and packing checklist complete the trip plan.
+- No sign-up is needed. The service works on PC and mobile as soon as the link is opened.
 
-| 사용자 | 필요·불편함 (Pain point) | 사용 상황 |
+## 2. Target Users
+
+| User | Needs and pain points | Usage scenario |
 |---|---|---|
-| **대학생** (주 사용자) | 예산이 한정되어 있고 차가 없는 경우가 많다. 어디가 대중교통으로 가기 쉬운지 알기 어렵다. | 시험이 끝난 뒤나 방학 전에 1박 2일 여행지를 찾는다. |
-| **친구·연인과 여행을 계획하는 사람** | 서로 원하는 여행 스타일이 달라 결정이 늦어진다. | 취향 테스트 결과와 비교표를 보여 주며 함께 정한다. |
-| **여행 계획이 서툰 사람** | 코스 짜기, 예산 계산, 준비물 챙기기가 번거롭다. | 추천 코스를 참고하고 예산 계산기와 체크리스트로 준비한다. |
+| **University students** (primary users) | Limited budget, and often no car. Hard to tell which places are easy to reach by public transport. | Look for a 2-day trip after exams or before a school break. |
+| **People planning a trip with friends or a partner** | Different travel styles slow down the decision. | Decide together by sharing the quiz results and the comparison table. |
+| **People who find trip planning difficult** | Making an itinerary, estimating a budget, and packing are tedious. | Follow the suggested itinerary and prepare with the budget calculator and checklist. |
 
-## 3. 프로젝트 목표 (Project Goals)
+## 3. Project Goals
 
-1. **3분 안에 결정**: 취향 테스트 7문항을 마치면 바로 상위 3곳의 추천 결과를 볼 수 있다.
-2. **설명 가능한 추천**: 모든 추천에 매칭률(%)과 일치한 조건(예: "바다 풍경", "대중교통으로 가기 편함")을 함께 표시한다.
-3. **충분한 콘텐츠**: 전국 6개 권역의 여행지 20곳에 대해 소개, 대표 명소, 대표 먹거리, 1박 2일 코스, 추천 계절, 예산 수준, 대중교통 접근성을 제공한다.
-4. **계획까지 연결**: 찜 → 비교 → 여행 계획(예산 계산, 준비물 체크리스트)까지 서비스 안에서 이어진다. 모든 데이터는 새로고침 후에도 유지된다.
-5. **완성도**: 모바일(375px)부터 PC까지 레이아웃이 깨지지 않고, `npm run build`가 통과하며 Vercel에서 모든 페이지가 정상 접속된다.
+1. **Decide within 3 minutes**: After the 7-question quiz, the user immediately sees the top 3 recommendations.
+2. **Explainable recommendations**: Every recommendation shows a match rate (%) and the conditions it matched, such as "sea view" (바다 풍경) or "easy to reach by public transport" (대중교통으로 가기 편함).
+3. **Enough content**: For 20 destinations across 6 regions of Korea, the service provides an introduction, main attractions, local food, a 2-day itinerary, best seasons, budget level, and public transport access.
+4. **From choice to plan**: Save → compare → trip plan (budget calculation, packing checklist) all happen inside the service. All data stays after a page refresh.
+5. **Quality**: The layout does not break from mobile (375px) to PC, `npm run build` passes, and every page opens normally on Vercel.
 
-## 4. 핵심 사용자 시나리오 (Core User Scenario)
+## 4. Core User Scenarios
 
-**시나리오 1 — 처음 방문해 여행지 정하기**
-1. 대학생 민지는 기말고사가 끝나고 친구와 갈 1박 2일 여행지를 찾다가 서비스에 접속한다.
-2. 홈 화면의 **"내 여행 취향 찾기"** 버튼을 눌러 테스트를 시작한다.
-3. "친구와", "여름", "탁 트인 바다", "알차게 둘러보기", "맛집 탐방", "적당하게(1박 2일 25만 원 안팎)", "기차·버스로"를 차례로 고른다. 진행 막대가 7단계 중 어디인지 보여 준다.
-4. 결과 화면에 **1위 부산 96%**, 2위 통영, 3위 목포가 나온다. 각 카드에 "바다 풍경 · 맛집 탐방 · 대중교통으로 가기 편함" 같은 이유가 표시된다.
-5. 부산 카드를 눌러 상세 페이지에서 대표 명소, 먹거리, **1박 2일 코스**(1일차/2일차 탭)를 확인하고 **찜하기**를 누른다.
+**Scenario 1 — Choosing a destination on the first visit**
+1. Minji, a university student, opens the service to find a 2-day trip with a friend after her final exams.
+2. She presses the **"Start the taste quiz" (취향 테스트 시작하기)** button on the home page.
+3. She chooses "With friends" (친구와), "Summer" (여름), "Open sea" (탁 트인 바다), "See as much as possible" (알차게 둘러보기), "Local food" (맛집 탐방), "Moderate, about KRW 250,000 for 2 days" (적당하게), and "By train or bus" (기차·버스로). A progress bar shows which of the 7 steps she is on.
+4. The result screen shows **1st Busan 96%**, 2nd Tongyeong, and 3rd Mokpo. Each card shows reasons such as "sea view, local food, easy to reach by public transport".
+5. She opens the Busan card, checks the main attractions, food, and the **2-day itinerary** (Day 1 / Day 2 tabs) on the detail page, and presses **Save** (찜하기).
 
-**시나리오 2 — 친구와 비교하고 계획 세우기**
-1. 민지는 통영과 목포도 찜한 뒤 **내 여행** 페이지에서 세 곳을 선택해 **비교표**를 본다. 예산 수준, 대중교통 접근성, 추천 계절, 매칭률이 한눈에 보인다.
-2. 친구와 상의해 부산으로 정하고 **여행 계획 만들기**를 누른다.
-3. 출발일, 2명, 1박, 숙소 유형(모텔·펜션)을 입력하고 왕복 교통비를 넣으면 **1인당 예상 경비**가 바로 계산된다.
-4. 준비물 체크리스트에서 항목을 체크할 때마다 진행률 막대가 올라간다. "수영복"을 직접 추가한다.
-5. 며칠 뒤 다시 접속해도 찜 목록, 계획, 체크 상태가 그대로 남아 있다.
+**Scenario 2 — Comparing with a friend and making a plan**
+1. Minji also saves Tongyeong and Mokpo, then selects all three on the **My Trips** (내 여행) page to see the **comparison table**. Budget level, public transport access, best seasons, and match rate are shown at a glance.
+2. After talking with her friend, she chooses Busan and presses **Create a trip plan** (여행 계획 만들기).
+3. She enters the departure date, 2 people, 1 night, and the lodging type (motel/pension), then adds the round-trip transport cost. The **estimated cost per person** is calculated immediately.
+4. Each time she checks an item on the packing checklist, the progress bar fills up. She adds "Swimsuit" (수영복) herself.
+5. When she comes back a few days later, her saved places, plan, and checklist are all still there.
 
-## 5. 기능 목록 (Feature List)
+## 5. Feature List
 
-| # | 기능 | 설명 | 우선순위 |
+| # | Feature | Description | Priority |
 |---|---|---|---|
-| F1 | 여행 취향 테스트 | 7문항을 한 단계씩 진행. 진행 막대, 이전 단계로 돌아가기, 다시 하기 | **Must-have** |
-| F2 | 매칭 점수 계산·결과 | 답변과 여행지 속성을 비교해 100점 만점으로 점수화(7.1 참고). 상위 3곳을 매칭률과 추천 이유와 함께, 4~9위는 막대그래프로 표시. 1위가 70% 미만이면 조건을 바꿔 보라는 안내 표시 | **Must-have** |
-| F3 | 여행지 탐색 | 20곳 카드 목록. 이름 검색, 권역·테마·계절·예산·대중교통 필터 | **Must-have** |
-| F4 | 여행지 상세 | 소개, 대표 명소, 대표 먹거리, 추천 계절, 예산 수준, 대중교통 접근성, 여행 팁 | **Must-have** |
-| F5 | 공통 내비게이션 | 모든 페이지 상단에 홈·취향 테스트·여행지·내 여행 링크와 현재 페이지 표시 | **Must-have** |
-| F6 | 1박 2일 코스 | 상세 페이지에서 1일차/2일차 탭으로 시간대별(오전·점심·오후·저녁) 코스 표시 | **Should-have** |
-| F7 | 정렬 | 취향 매칭순(테스트 완료 시)·이름순·예산 낮은순 정렬 | **Should-have** |
-| F8 | 찜하기 | 카드·상세 페이지에서 찜 추가/해제, 내비게이션에 찜 개수 표시 | **Should-have** |
-| F9 | 여행지 비교 | 찜한 곳 중 최대 3곳을 골라 속성을 표로 비교 | **Should-have** |
-| F10 | 여행 계획·예산 계산기 | 인원·숙박일·숙소 유형·식비·교통비를 입력하면 총액과 1인당 경비 계산 | **Should-have** |
-| F11 | 준비물 체크리스트 | 기본 항목 제공, 항목 추가·삭제·체크, 진행률 표시 | **Should-have** |
-| F12 | 데이터 유지 | 테스트 결과·찜·여행 계획을 localStorage에 저장 | **Should-have** |
-| F13 | 비슷한 여행지 | 상세 페이지 하단에 테마가 겹치는 여행지 3곳 추천 | **Nice-to-have** |
-| F14 | 접근성 | 키보드만으로 모든 기능 사용, 버튼 라벨·선택 상태 지정, 본문 바로가기 | **Nice-to-have** |
+| F1 | Travel taste quiz | 7 questions, one step at a time. Progress bar, back to the previous step, retake | **Must-have** |
+| F2 | Match scoring and results | Scores each destination out of 100 by comparing the answers with its attributes (see 7.1). Shows the top 3 with match rates and reasons, and ranks 4th–9th as a bar chart. If the top match is below 70%, suggests changing some conditions | **Must-have** |
+| F3 | Destination browsing | Card list of 20 places. Name search; filters for region, theme, season, budget, and public transport | **Must-have** |
+| F4 | Destination details | Introduction, main attractions, local food, best seasons, budget level, public transport access, travel tips | **Must-have** |
+| F5 | Shared navigation | Links to Home, Quiz, Destinations, and My Trips at the top of every page, with the current page marked | **Must-have** |
+| F6 | 2-day itinerary | Day 1 / Day 2 tabs on the detail page with a plan for the morning, lunch, afternoon, and evening | **Should-have** |
+| F7 | Sorting | Sort by match (after the quiz), by name, or by lowest budget | **Should-have** |
+| F8 | Save | Save or unsave from cards and detail pages; the saved count is shown in the navigation bar | **Should-have** |
+| F9 | Compare destinations | Choose up to 3 saved places and compare their attributes in a table | **Should-have** |
+| F10 | Trip plan and budget calculator | Enter the number of people, nights, lodging type, food and transport costs to get the total and per-person cost | **Should-have** |
+| F11 | Packing checklist | Default items; add, delete, and check items; progress shown | **Should-have** |
+| F12 | Data persistence | Quiz results, saved places, and trip plans are stored in localStorage | **Should-have** |
+| F13 | Similar destinations | 3 destinations with overlapping themes at the bottom of the detail page | **Nice-to-have** |
+| F14 | Accessibility | Every feature works with the keyboard only; button labels and selected states; skip-to-content link | **Nice-to-have** |
 
-## 6. 페이지 구성 (Page Structure)
+## 6. Page Structure
 
-| 경로 | 페이지 | 주요 내용 | 관련 기능 |
+| Path | Page | Main content | Related features |
 |---|---|---|---|
-| `/` | 홈 | 전체 화면 사진과 시작 버튼, 테마별 사진 바로가기, 테스트 결과 미리보기, 추천 여행지, 권역별 목록 | F5 |
-| `/quiz` | 취향 테스트 | 시작 화면, 7단계 질문(풍경·관심사는 사진으로 고르기), 진행 막대, 결과(상위 3곳 + 이유, 4~9위) | F1, F2 |
-| `/destinations` | 여행지 탐색 | 검색, 필터, 정렬, 여행지 카드 목록 | F3, F7, F8 |
-| `/destinations/[slug]` | 여행지 상세 (20개) | 대표 사진(저작자 표기), 소개, 명소, 먹거리, 1박 2일 코스, 여행 정보, 비슷한 여행지 | F4, F6, F8, F13 |
-| `/my-trips` | 내 여행 | 탭 ① 찜한 여행지·비교표 ② 여행 계획(예산 계산기, 체크리스트) | F9, F10, F11 |
-| `/credits` | 사진 출처 | 여행지 사진 20장의 저작자·라이선스·원본 링크 | — |
-| (없는 주소) | 404 | 안내 문구와 홈·여행지 탐색 버튼 | — |
+| `/` | Home | Full-screen photo with a start button, photo shortcuts by theme, quiz result preview, recommended destinations, list by region | F5 |
+| `/quiz` | Taste quiz | Intro screen, 7 questions (scenery and interests are chosen by photo), progress bar, results (top 3 with reasons, 4th–9th) | F1, F2 |
+| `/destinations` | Browse destinations | Search, filters, sorting, destination cards | F3, F7, F8 |
+| `/destinations/[slug]` | Destination details (20) | Main photo with credit, introduction, attractions, food, 2-day itinerary, travel info, similar destinations | F4, F6, F8, F13 |
+| `/my-trips` | My Trips | Two tabs: (1) saved destinations and comparison table, (2) trip plans (budget calculator, checklist) | F9, F10, F11 |
+| `/credits` | Photo credits | Author, license, and source link for all 20 photos | — |
+| (unknown URL) | 404 | A message with buttons to Home and Browse destinations | — |
 
-모든 페이지 상단에 공통 내비게이션 바, 하단에 푸터를 둔다. 모바일에서는 메뉴 버튼(☰)을 눌러 링크 목록을 연다.
+Every page has the shared navigation bar at the top and a footer at the bottom. On mobile, a menu button opens the list of links.
 
-## 7. 기술 요구사항 (Technical Requirements)
+## 7. Technical Requirements
 
-| 항목 | 선택 | 이유 |
+| Item | Choice | Reason |
 |---|---|---|
-| 프레임워크 | Next.js 16 (App Router) + React 19 | 페이지별 라우팅, 여행지 20개 상세 페이지를 빌드 시 정적 생성(`generateStaticParams`) |
-| 언어 | TypeScript | 여행지 데이터의 권역·테마·계절 값 오타를 빌드 단계에서 잡기 위해 |
-| 스타일 | Tailwind CSS v4 + CSS 변수 | 반응형 레이아웃과 일관된 색상 토큰 |
-| 데이터 | 정적 파일 `src/data/destinations.ts` | 서버·DB 없이 동작 |
-| 사용자 데이터 | 브라우저 localStorage | 로그인 없이 테스트 결과·찜·계획 유지 |
-| 이미지 | 위키미디어 공용의 자유 라이선스 사진(CC BY-SA, CC0, 공공누리 제1유형) 20장을 가로 1920px로 줄여 프로젝트에 포함, `next/image`로 표시 | 실제 여행지 모습을 보여 주면서 저작권 조건(저작자·라이선스 표기)을 지킴. 화면 크기에 맞는 크기로 자동 변환되고, 흐릿한 미리보기가 먼저 보임 |
-| 아이콘·글꼴 | lucide-react 아이콘, Pretendard 글꼴 | 이모지 대신 일관된 선 아이콘, 한글이 깔끔한 글꼴 |
-| 배포 | GitHub + Vercel (main 브랜치 push 시 자동 배포) | 무료, 설정 없이 Next.js 배포 |
+| Framework | Next.js 16 (App Router) + React 19 | Page routing; the 20 detail pages are generated at build time (`generateStaticParams`) |
+| Language | TypeScript | Catches typos in region, theme, and season values at build time |
+| Styling | Tailwind CSS v4 + CSS variables | Responsive layout and consistent color tokens |
+| Data | Static file `src/data/destinations.ts` | Works without a server or database |
+| User data | Browser localStorage | Keeps quiz results, saved places, and plans without a login |
+| Images | 20 freely licensed photos from Wikimedia Commons (CC BY-SA, CC0, KOGL Type 1), resized to 1920px wide, included in the project and shown with `next/image` | Shows what each place really looks like while following the license terms (author and license credit). Images are resized for each screen, and a blurred preview appears first |
+| Icons and font | lucide-react icons, Pretendard font | Consistent line icons instead of emoji; a clean font for Korean text |
+| Deployment | GitHub + Vercel (automatic deployment on push to main) | Free, and deploys Next.js without extra setup |
 
-- 외부 API, 로그인, 데이터베이스는 사용하지 않는다.
-- 배포 전 `npm run build`와 `npm run lint`가 오류 없이 통과해야 한다.
+- No external APIs, login, or database are used.
+- `npm run build` and `npm run lint` must pass without errors before deployment.
 
-### 7.1 추천 점수 계산 방식 (`src/lib/quiz.ts`)
+### 7.1 Recommendation Scoring (src/lib/quiz.ts)
 
-7개 답변을 여행지 속성과 비교해 항목별 점수를 더한다. 만점은 100점이고, 이 점수가 그대로 매칭률(%)이 된다.
+The 7 answers are compared with each destination's attributes, and the points for each item are added up. The maximum is 100 points, and the score is used directly as the match rate (%).
 
-| 항목 | 배점 | 계산 |
+| Item | Points | Calculation |
 |---|---|---|
-| 끌리는 풍경 | 25 | 여행지 테마 목록에서 첫 번째면 25, 두 번째면 20, 그 뒤면 12.5 |
-| 꼭 챙기고 싶은 것 | 20 | 테마 목록 1~2번째면 20, 3번째면 16, 그 뒤면 12 |
-| 여행 스타일 | 15 | 여유/알참은 여행 속도, 액티비티는 테마에 있는지 비교 |
-| 계절 | 15 | 추천 계절에 포함되면 15 |
-| 동행 | 10 | 어울리는 동행 목록에서 1번째 10, 2번째 7, 그 뒤 5 |
-| 예산 | 10 | 여행지 예산 수준이 내 예산 이하면 10, 한 단계 높으면 5 |
-| 이동 수단 | 5 | 자동차면 5. 대중교통이면 접근성 '편리' 5, '보통' 3 |
+| Scenery | 25 | 25 if it is the destination's 1st theme, 20 if 2nd, 12.5 if listed later |
+| Must-have experience | 20 | 20 if it is among the first two themes, 16 if 3rd, 12 if listed later |
+| Travel style | 15 | "Relaxed" and "Packed" are compared with the destination's travel pace; "Activity" is checked against its themes |
+| Season | 15 | 15 if the season is one of the best seasons |
+| Companion | 10 | 10 if 1st in the list of suitable companions, 7 if 2nd, 5 if listed later |
+| Budget | 10 | 10 if the destination's budget level is at or below the user's, 5 if one level higher |
+| Transport | 5 | 5 for car. For public transport, 5 if access is "easy" and 3 if "average" |
 
-- 테마·동행 목록은 "가장 잘 어울리는 것부터" 적어 두었다. 순서에 따라 점수를 다르게 주어, 비슷한 여행지끼리도 순위가 갈리게 했다.
-- 점수가 같으면 이름 가나다순으로 정렬해 결과가 항상 같게 나온다(무작위 요소 없음).
-- 점수를 얻은 항목마다 "바다 풍경", "대중교통으로 가기 편함" 같은 이유 문구를 함께 만들어 결과 카드에 표시한다.
+- Themes and companions are listed from the best match down. Points depend on the position, so similar destinations still get different ranks.
+- Ties are sorted by name, so the same answers always give the same result (there is no randomness).
+- For every item that earns points, a reason such as "sea view" or "easy to reach by public transport" is collected and shown on the result card.
 
-## 8. 디자인 요구사항 (Design Requirements)
+## 8. Design Requirements
 
-- **분위기**: 실제 여행 서비스처럼 사진이 주인공인 깔끔한 화면. 흰 배경(`#ffffff`), 거의 검은 글자(`#16181d`), 연회색 구역 배경(`#f5f4f1`), 포인트 색은 한 가지(붉은 주황 `#d4472b`)만 매칭률·찜 같은 중요한 곳에 쓴다.
-- **사진**: 여행지마다 대표 사진 1장. 홈 첫 화면과 상세 페이지 위쪽은 화면 폭 가득 사진을 깔고 글자는 어두운 그라데이션 위에 올린다. 사진에는 항상 저작자·라이선스를 표시한다.
-- **여행지 카드**: 4:3 사진, 그 아래 권역·테마, 이름, 한 줄 소개, 예산·교통. 장식(그림자·테두리·이모지) 없이 사진과 글자만으로 구성하고, 마우스를 올리면 사진이 살짝 확대된다.
-- **글꼴·아이콘**: Pretendard 한 가지 글꼴을 굵기로만 구분한다. 아이콘은 lucide 선 아이콘으로 통일한다.
-- **레이아웃**: 최대 폭 1200px, 넉넉한 여백. 반응형 그리드(모바일 1열 → 태블릿 2열 → PC 3열).
-- **내비게이션**: 상단 고정 바. 홈에서는 사진 위에 투명하게 떠 있다가 스크롤하면 흰 바로 바뀐다. 현재 페이지에 밑줄, 찜 개수 배지. 모바일에서는 메뉴 버튼.
-- **UX 원칙**
-  - 한 화면에 한 가지 질문: 테스트는 한 번에 한 문항만 보여 주고 진행 상황을 항상 표시한다.
-  - 추천에는 항상 이유를 붙인다: 점수만이 아니라 왜 맞는지 보여 준다.
-  - 다음 행동을 안내한다: 결과 → 상세 → 찜 → 비교 → 계획으로 버튼이 자연스럽게 이어진다.
-  - 빈 화면(찜·계획 없음)에는 무엇을 하면 되는지 버튼으로 안내한다.
-  - 예산 계산기의 기본값은 예시일 뿐임을 밝히고, 사용자가 직접 바꿀 수 있게 한다.
+- **Mood**: A clean, photo-first look like a real travel service. White background (`#ffffff`), near-black text (`#16181d`), light gray section background (`#f5f4f1`), and one accent color (red-orange `#d4472b`) used only for important things such as match rates and saves.
+- **Photos**: One main photo per destination. The top of the home page and of each detail page is a full-width photo with text on a dark gradient. The author and license are always shown with each photo.
+- **Destination cards**: A 4:3 photo, followed by region and themes, name, a one-line introduction, and budget and transport. No decoration such as shadows, borders, or emoji; only the photo and text. The photo zooms in slightly on hover.
+- **Font and icons**: One font, Pretendard, with hierarchy shown only by weight. All icons are lucide line icons.
+- **Layout**: Maximum width of 1200px with generous spacing. Responsive grid (1 column on mobile → 2 on tablet → 3 on PC).
+- **Navigation**: A fixed bar at the top. On the home page it is transparent over the photo and turns white when the page scrolls. The current page is underlined, and a badge shows the saved count. On mobile, a menu button opens the links.
+- **UX principles**
+  - One question per screen: the quiz shows one question at a time and always shows the progress.
+  - Every recommendation has a reason: the site shows why a place matches, not only a score.
+  - Guide the next action: buttons lead from results → details → save → compare → plan.
+  - Empty states (no saved places or plans) show a button that tells the user what to do next.
+  - The budget calculator states that its default values are only examples, and the user can change them.
 
-## 9. 비기능 요구사항
+## 9. Non-functional Requirements
 
-- 키보드만으로 모든 기능을 쓸 수 있고, 버튼에는 알맞은 라벨을 붙인다.
-- 새로고침해도 테스트 결과, 찜 목록, 여행 계획이 유지된다.
-- 페이지별 제목과 설명(메타데이터)을 설정한다.
+- Every feature can be used with the keyboard only, and buttons have proper labels.
+- Quiz results, saved places, and trip plans remain after a refresh.
+- Each page has its own title and description (metadata).
 
-## 10. 범위 밖 (Out of Scope)
+## 10. Out of Scope
 
-- 회원가입·로그인, 여러 사용자 간 데이터 공유
-- 실시간 교통·숙소 가격, 예약 연동, 지도 API
-- 해외 여행지
+- Sign-up, login, and sharing data between users
+- Real-time transport or lodging prices, booking, map APIs
+- Destinations outside Korea
 
-## 11. 마일스톤 (Milestones)
+## 11. Milestones
 
-| 단계 | 내용 | 완료 기준 | 날짜 |
+| Stage | Work | Done when | Date |
 |---|---|---|---|
-| M1. PRD 작성 | 문제 정의, 대상 사용자, 기능·페이지 설계 | 이 문서 초안 완성 | 2026-12-10 |
-| M2. 첫 프로토타입 | 여행지 데이터 20곳, 취향 테스트와 점수 계산(F1, F2) | 테스트 결과가 나온다 | 2026-12-10 |
-| M3. 기능 완성·테스트 | 탐색·상세·내 여행 페이지, 비교, 예산 계산기, 체크리스트. 브라우저에서 PC·모바일 테스트 | 모든 페이지 동작, `npm run build` 통과 | 2026-12-10 |
-| M4. 배포 | GitHub 저장소 생성, Vercel 연결 | 배포 주소에서 모든 페이지 접속 | 2026-12-10 |
-| M5. 디자인 개선 | 실제 여행지 사진 20장 적용, 전체 화면 디자인 다시 만들기, 사진 출처 페이지 | 모든 페이지에 사진, PC·모바일 확인 | 2026-12-10 |
-| M6. 문서화·제출 | README, PRD 최종본, AI 개발 보고서 PDF | 제출물 준비 완료 | 2026-12-16 |
-| 제출 마감 | | | 2026-12-17 |
+| M1. PRD | Problem definition, target users, feature and page design | First draft of this document is complete | 2026-12-10 |
+| M2. First prototype | Data for 20 destinations, quiz and scoring (F1, F2) | The quiz returns results | 2026-12-10 |
+| M3. Features and testing | Browse, detail, and My Trips pages; comparison, budget calculator, checklist. Browser testing on PC and mobile | All pages work and `npm run build` passes | 2026-12-10 |
+| M4. Deployment | Create the GitHub repository and connect Vercel | All pages open at the deployment URL | 2026-12-10 |
+| M5. Design update | Real photos for the 20 destinations, full redesign, photo credits page | Every page has photos; checked on PC and mobile | 2026-12-10 |
+| M6. Documentation and submission | README, final PRD, AI development report PDF | Submission is ready | 2026-12-16 |
+| Deadline |  |  | 2026-12-17 |
 
-## 12. 완료 기준 (Acceptance Criteria)
+## 12. Acceptance Criteria
 
-- [x] 5개 페이지(홈, 취향 테스트, 여행지 탐색, 여행지 상세, 내 여행)가 모두 동작하고 내비게이션으로 이동할 수 있다
-- [x] 취향 테스트를 끝내면 상위 3곳이 매칭률·이유와 함께 나온다
-- [x] 필터·검색·정렬이 동작하고, 결과가 없으면 안내가 나온다
-- [x] 찜, 비교, 여행 계획(예산 계산·체크리스트)이 동작하고 새로고침 후에도 유지된다
-- [x] 모바일 화면(375px)에서 레이아웃이 깨지지 않는다
-- [x] 20개 여행지 모두 실제 사진이 있고, 사진마다 저작자·라이선스가 표시된다
-- [x] `npm run build`와 `npm run lint`가 오류 없이 끝난다
-- [x] Vercel 배포 주소에서 정상 접속된다
+- [x] All 5 pages (Home, Quiz, Browse, Details, My Trips) work and can be reached from the navigation
+- [x] Finishing the quiz shows the top 3 with match rates and reasons
+- [x] Filters, search, and sorting work, and a message appears when there are no results
+- [x] Saving, comparison, and trip plans (budget and checklist) work and remain after a refresh
+- [x] The layout does not break on a mobile screen (375px)
+- [x] All 20 destinations have real photos, and each photo shows its author and license
+- [x] `npm run build` and `npm run lint` finish without errors
+- [x] The site opens normally at the Vercel deployment URL

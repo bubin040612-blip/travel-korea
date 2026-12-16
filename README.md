@@ -1,138 +1,142 @@
-# 트레블코리아 — 취향 테스트로 찾는 국내 여행지 추천
+# Travel Korea (트레블코리아) — Find Your Korean Destination with a Taste Quiz
 
-7개의 질문에 답하면 국내 여행지 20곳 중 나와 가장 잘 맞는 곳을 **매칭률(%)과 추천 이유**와 함께 알려 주고,
-**1박 2일 코스 · 여행지 비교 · 예산 계산 · 준비물 체크리스트**까지 한 번에 준비할 수 있는 웹 서비스입니다.
+Answer 7 questions and the site finds the best matches among 20 destinations in Korea, with a **match rate (%) and the reasons**
+for each one. You can then prepare the whole trip in one place: **2-day itinerary, destination comparison, budget calculator, and packing checklist**.
 
-- 배포 주소: https://travel-korea-two.vercel.app
+- Live site: https://travel-korea-two.vercel.app
 - GitHub: https://github.com/bubin040612-blip/travel-korea
-- 기획 문서: [PRD.md](PRD.md) · AI 개발 보고서: [AI_REPORT.md](AI_REPORT.md)
+- Planning document: [PRD.md](PRD.md) · AI development report: [AI_REPORT.md](AI_REPORT.md)
 
-## 주요 기능
+The website is in Korean because it is made for Korean domestic travelers. The documents are in English.
 
-| 페이지 | 기능 |
+## Main Features
+
+| Page | Features |
 |---|---|
-| **홈** `/` | 전체 화면 여행지 사진, 테마별 사진 바로가기(바다·자연·역사·맛집 등 8개), 실제 계산으로 만든 테스트 결과 미리보기, 추천 여행지, 권역별 목록 |
-| **취향 테스트** `/quiz` | 7문항을 한 단계씩 진행(진행 막대, 이전으로). 풍경·관심사 질문은 사진을 보고 고름. 100점 만점 점수로 1~3위를 매칭률과 이유와 함께 보여 주고, 4~9위는 막대그래프로 표시 |
-| **여행지 탐색** `/destinations` | 이름 검색, 권역·테마·계절·예산·대중교통 필터, 취향 매칭순·이름순·예산순 정렬. 홈의 테마 버튼을 누르면 필터가 걸린 채로 열림 |
-| **여행지 상세** `/destinations/[slug]` | 20곳 각각의 대표 사진, 소개, 꼭 가 볼 곳, 1박 2일 코스(1일차/2일차 탭), 대표 먹거리, 여행 정보, 비슷한 여행지 |
-| **내 여행** `/my-trips` | 찜한 여행지 최대 3곳 비교표, 여행 계획(출발일·인원·숙소 유형별 예산 계산기, 준비물 체크리스트) |
-| **사진 출처** `/credits` | 여행지 사진 20장의 저작자·라이선스·원본 링크 |
+| **Home** `/` | Full-screen destination photo, photo shortcuts for 8 themes (sea, nature, history, food, and more), a preview of real quiz results, recommended destinations, list by region |
+| **Taste quiz** `/quiz` | 7 questions, one step at a time (progress bar, back button). Scenery and interest questions are answered by choosing photos. Shows the top 3 with match rates and reasons from a 100-point score, and ranks 4th–9th in a bar chart |
+| **Browse** `/destinations` | Name search; filters for region, theme, season, budget, and public transport; sort by match, name, or budget. A theme button on the home page opens this page with the filter already set |
+| **Destination details** `/destinations/[slug]` | For each of the 20 places: main photo, introduction, must-see places, 2-day itinerary (Day 1 / Day 2 tabs), local food, travel info, similar destinations |
+| **My Trips** `/my-trips` | Comparison table for up to 3 saved places; trip plans (budget calculator by date, people, and lodging type; packing checklist) |
+| **Photo credits** `/credits` | Author, license, and source link for all 20 photos |
 
-- 찜 목록, 테스트 결과, 여행 계획은 **localStorage**에 저장되어 새로고침하거나 다시 접속해도 남아 있습니다.
-- 모바일(375px)부터 PC까지 반응형이며, 키보드만으로도 모든 기능을 쓸 수 있습니다.
+- Saved places, quiz results, and trip plans are stored in **localStorage**, so they remain after a refresh or a later visit.
+- The layout is responsive from mobile (375px) to PC, and every feature works with the keyboard only.
 
-## 기술 스택
+## Tech Stack
 
 - **Next.js 16** (App Router) · **React 19** · **TypeScript**
-- **Tailwind CSS v4** (색상 토큰은 `src/app/globals.css`의 `@theme`)
-- 글꼴: Pretendard (CDN) · 아이콘: lucide-react
-- 이미지: `next/image` (화면 크기에 맞게 자동 변환, 흐릿한 미리보기 후 원본 표시)
-- 배포: GitHub → **Vercel** (main 브랜치에 push하면 자동 배포)
-- 외부 API, 로그인, 데이터베이스 없음
+- **Tailwind CSS v4** (color tokens are in `@theme` in `src/app/globals.css`)
+- Font: Pretendard (CDN) · Icons: lucide-react
+- Images: `next/image` (resized for each screen; a blurred preview is shown before the full image)
+- Deployment: GitHub → **Vercel** (every push to the main branch is deployed automatically)
+- No external APIs, login, or database
 
-## 로컬에서 실행하기
+## Running Locally
 
-Node.js 20 이상이 필요합니다.
+Node.js 20 or later is required.
 
 ```bash
 npm install
 npm run dev
 ```
 
-브라우저에서 http://localhost:3000 을 엽니다.
+Then open http://localhost:3000 in a browser.
 
-> Windows PowerShell에서 `npm.ps1을 로드할 수 없습니다` 오류가 나면 `npm` 대신 `npm.cmd`를 쓰세요.
-> 예: `npm.cmd install`, `npm.cmd run dev`
+> If Windows PowerShell says that `npm.ps1` cannot be loaded, use `npm.cmd` instead of `npm`.
+> For example: `npm.cmd install`, `npm.cmd run dev`
 
-| 명령 | 설명 |
+| Command | Description |
 |---|---|
-| `npm run dev` | 개발 서버 실행 (코드 수정 시 자동 새로고침) |
-| `npm run build` | 배포용 빌드 (상세 페이지 20개 포함 29개 페이지를 미리 생성) |
-| `npm run start` | 빌드한 결과를 실행 |
-| `npm run lint` | 코드 검사 (ESLint) |
-| `node scripts/build-pdf.mjs` | PRD.md + AI_REPORT.md를 제출용 PDF로 변환 (`submission/` 폴더). `submission/author.txt`에 적은 작성자 정보는 PDF에만 들어가고 저장소에는 올라가지 않음 |
+| `npm run dev` | Start the development server (reloads when the code changes) |
+| `npm run build` | Production build (generates 29 pages, including the 20 detail pages) |
+| `npm run start` | Run the production build |
+| `npm run lint` | Check the code with ESLint |
+| `node scripts/build-pdf.mjs` | Convert PRD.md + AI_REPORT.md into the submission PDF (in the `submission/` folder). The author information in `submission/author.txt` goes only into the PDF and is not uploaded to the repository |
+| `node scripts/build-tex.mjs` | Create a LaTeX version of the same documents for Overleaf (`submission/overleaf/main.tex`, compile with XeLaTeX) |
 
-## 폴더 구조
+## Folder Structure
 
 ```
 src/
-├─ app/                         페이지 (폴더 이름 = 주소)
-│  ├─ layout.tsx                모든 페이지 공통: 글꼴, 내비게이션, 푸터, 메타데이터
-│  ├─ page.tsx                  홈
-│  ├─ quiz/page.tsx             취향 테스트
-│  ├─ destinations/page.tsx     여행지 탐색
-│  ├─ destinations/[slug]/      여행지 상세 (20개를 빌드 때 정적 생성)
-│  ├─ my-trips/page.tsx         내 여행
-│  ├─ credits/page.tsx          사진 출처
-│  ├─ not-found.tsx             404 페이지
-│  └─ globals.css               색상·글꼴 토큰, 애니메이션
-├─ components/                  화면 조각
-│  ├─ NavBar.tsx                상단 메뉴 (현재 페이지 강조, 찜 개수 배지)
-│  ├─ QuizFlow.tsx              테스트 진행과 결과 화면
-│  ├─ Explorer.tsx              검색·필터·정렬
-│  ├─ DestinationPhoto.tsx      여행지 사진 + 저작자 표기(PhotoCredit)
-│  ├─ DestinationCard.tsx       여행지 카드
-│  ├─ ItineraryTabs.tsx         1박 2일 코스 탭
-│  ├─ MyTrips.tsx               내 여행 탭 (찜·비교 / 여행 계획)
-│  ├─ CompareTable.tsx          여행지 비교표
-│  ├─ TripPlanner.tsx           예산 계산기 + 준비물 체크리스트
+├─ app/                         Pages (folder name = URL)
+│  ├─ layout.tsx                Shared by all pages: font, navigation, footer, metadata
+│  ├─ page.tsx                  Home
+│  ├─ quiz/page.tsx             Taste quiz
+│  ├─ destinations/page.tsx     Browse destinations
+│  ├─ destinations/[slug]/      Destination details (20 pages generated at build time)
+│  ├─ my-trips/page.tsx         My Trips
+│  ├─ credits/page.tsx          Photo credits
+│  ├─ not-found.tsx             404 page
+│  └─ globals.css               Color and font tokens, animations
+├─ components/                  UI components
+│  ├─ NavBar.tsx                Top menu (current page marked, saved count badge)
+│  ├─ QuizFlow.tsx              Quiz steps and result screen
+│  ├─ Explorer.tsx              Search, filters, sorting
+│  ├─ DestinationPhoto.tsx      Destination photo + author credit (PhotoCredit)
+│  ├─ DestinationCard.tsx       Destination card
+│  ├─ ItineraryTabs.tsx         2-day itinerary tabs
+│  ├─ MyTrips.tsx               My Trips tabs (saved and compare / trip plans)
+│  ├─ CompareTable.tsx          Destination comparison table
+│  ├─ TripPlanner.tsx           Budget calculator + packing checklist
 │  └─ SaveButton, PlanButton, MatchBadge
-├─ assets/destinations/         여행지 사진 20장 (가로 1920px로 줄인 JPG)
+├─ assets/destinations/         20 destination photos (JPG, resized to 1920px wide)
 ├─ data/
-│  ├─ destinations.ts           여행지 20곳 데이터
-│  └─ photos.ts                 사진 파일과 저작자·라이선스 정보
+│  ├─ destinations.ts           Data for the 20 destinations
+│  └─ photos.ts                 Photo files with author and license information
 └─ lib/
-   ├─ quiz.ts                   질문 목록과 매칭 점수 계산
-   ├─ trip.ts                   여행 계획 타입, 예산 계산
-   ├─ storage.ts                localStorage 저장·불러오기 (찜, 테스트 결과, 계획)
-   ├─ josa.ts                   받침에 맞는 조사 붙이기 (부산은 / 경주는)
-   └─ ui.ts                     버튼·칩·입력창 등 공통 스타일
-scripts/build-pdf.mjs           제출용 PDF 만들기
+   ├─ quiz.ts                   Questions and match scoring
+   ├─ trip.ts                   Trip plan types, budget calculation
+   ├─ storage.ts                localStorage read/write (saved places, quiz results, plans)
+   ├─ josa.ts                   Picks the right Korean particle after a place name (부산은 / 경주는)
+   └─ ui.ts                     Shared styles for buttons, chips, and inputs
+scripts/build-pdf.mjs           Builds the submission PDF
+scripts/build-tex.mjs           Builds the Overleaf (LaTeX) version
 ```
 
-## 코드 설명
+## How the Code Works
 
-### 1. 여행지 데이터 — `src/data/destinations.ts`
-여행지 하나는 이름, 권역, 테마, 추천 계절, 어울리는 동행, 예산 수준(1~3), 대중교통 접근성(1~3), 여행 속도,
-명소 4곳, 먹거리 3개, 1박 2일 코스, 팁으로 이루어진 객체입니다.
-TypeScript 타입으로 테마·계절 값을 정해 두어서 오타가 있으면 빌드할 때 바로 오류가 납니다.
+### 1. Destination data — `src/data/destinations.ts`
+Each destination is an object with a name, region, themes, best seasons, suitable companions, budget level (1–3), public transport access (1–3),
+travel pace, 4 attractions, 3 local foods, a 2-day itinerary, and tips.
+Theme and season values are defined as TypeScript types, so a typo causes an error at build time.
 
-### 2. 추천 점수 — `src/lib/quiz.ts`
-`scoreDestination(여행지, 답변)`이 7개 답변을 여행지 속성과 비교해 점수를 더합니다.
+### 2. Recommendation score — `src/lib/quiz.ts`
+`scoreDestination(destination, answers)` compares the 7 answers with the destination's attributes and adds up the points.
 
-| 풍경 | 챙기고 싶은 것 | 스타일 | 계절 | 동행 | 예산 | 이동 |
+| Scenery | Must-have | Style | Season | Companion | Budget | Transport |
 |---|---|---|---|---|---|---|
 | 25 | 20 | 15 | 15 | 10 | 10 | 5 |
 
-테마 목록은 "가장 잘 어울리는 것부터" 적어 두고, 앞쪽에 있을수록 점수를 더 줍니다(예: 바다가 첫 번째 테마면 25점,
-두 번째면 20점). 점수를 얻을 때마다 "바다 풍경" 같은 이유 문구도 함께 모아 결과 화면에 보여 줍니다.
-`rankDestinations()`는 20곳을 점수순으로 정렬하고, 점수가 같으면 이름순으로 정렬해 항상 같은 결과가 나옵니다.
+Themes are listed from the best match down, and themes listed earlier earn more points (for example, 25 points if the sea is the first theme,
+20 if it is the second). Each time points are earned, a reason such as "sea view" (바다 풍경) is collected and shown on the result screen.
+`rankDestinations()` sorts the 20 places by score, and by name when scores are tied, so the same answers always give the same result.
 
-### 3. 브라우저 저장 — `src/lib/storage.ts`
-`createLocalStore(키)`가 localStorage의 값을 읽고 쓰는 작은 저장소를 만들고,
-React의 `useSyncExternalStore`로 화면과 연결합니다. 그래서 상세 페이지에서 찜하면 상단 메뉴의 찜 개수 배지가
-바로 바뀌고, 다른 탭에서 바꾼 내용도 반영됩니다. `useSaved()`, `useQuizAnswers()`, `useTrips()` 세 가지 훅을 씁니다.
+### 3. Browser storage — `src/lib/storage.ts`
+`createLocalStore(key)` creates a small store that reads and writes a localStorage value, and React's `useSyncExternalStore`
+connects it to the UI. When a place is saved on a detail page, the saved count badge in the top menu changes immediately,
+and changes made in another tab are reflected too. Three hooks are used: `useSaved()`, `useQuizAnswers()`, and `useTrips()`.
 
-### 4. 예산 계산 — `src/lib/trip.ts`
-`calcBudget(계획)`이 숙박비(게스트하우스는 1인 기준, 모텔·호텔은 2인 1실 기준 × 박 수),
-식비·입장료(1인 하루 금액 × 인원 × 일수), 교통비(1인 왕복 × 인원)를 더해
-총액과 1인당 금액을 계산합니다. 입력이 바뀔 때마다 다시 계산되어 막대그래프와 함께 바로 보입니다.
+### 4. Budget calculation — `src/lib/trip.ts`
+`calcBudget(plan)` adds up lodging (guesthouses are priced per person; motels and hotels per room for 2 people, times the number of nights),
+food and admission (daily amount per person × people × days), and transport (round trip per person × people)
+to get the total and the cost per person. The result is recalculated whenever an input changes and is shown with a bar chart.
 
-### 5. 사진 — `src/data/photos.ts`, `src/components/DestinationPhoto.tsx`
-사진은 위키미디어 공용에서 자유 라이선스(CC BY-SA, CC0, 공공누리 제1유형) 사진을 골라 가로 1920px로 줄이고 압축해
-`src/assets/destinations/`에 넣었습니다. `photos.ts`에서 사진 파일을 `import`하면 Next.js가 크기 정보와 흐릿한 미리보기를
-자동으로 만들어 줍니다. `DestinationPhoto`는 `next/image`로 사진을 화면 크기에 맞게 보여 주고,
-`PhotoCredit`은 라이선스 조건대로 저작자와 라이선스를 표시합니다. 전체 목록은 `/credits` 페이지에 있습니다.
+### 5. Photos — `src/data/photos.ts`, `src/components/DestinationPhoto.tsx`
+Freely licensed photos (CC BY-SA, CC0, KOGL Type 1) were chosen from Wikimedia Commons, resized to 1920px wide, compressed,
+and placed in `src/assets/destinations/`. Because `photos.ts` imports the image files, Next.js automatically creates the size information
+and a blurred preview. `DestinationPhoto` shows each photo at the right size for the screen with `next/image`, and
+`PhotoCredit` shows the author and license as the license requires. The full list is on the `/credits` page.
 
-### 6. 페이지 생성 방식
-- 상세 페이지는 `generateStaticParams()`로 20곳을 빌드할 때 미리 만들어 둡니다. 없는 주소는 `notFound()`로 404를 보여 줍니다.
-- 검색·필터·찜처럼 사용자가 조작하는 부분은 `"use client"` 컴포넌트로 분리했습니다.
-- 주소의 `?theme=바다`, `?sort=match`, `?trip=…` 값을 읽어 홈 → 탐색, 테스트 결과 → 탐색, 상세 → 내 여행으로 이어지게 했습니다.
+### 6. How the pages are generated
+- The 20 detail pages are generated at build time with `generateStaticParams()`. Unknown slugs show a 404 page through `notFound()`.
+- Interactive parts such as search, filters, and saving are separate `"use client"` components.
+- URL values such as `?theme=바다`, `?sort=match`, and `?trip=…` connect Home → Browse, quiz results → Browse, and details → My Trips.
 
-## 데이터에 대해
+## About the Data
 
-여행지 정보는 일반적으로 알려진 내용을 바탕으로 직접 정리한 참고용 데이터입니다. 운영 시간, 요금, 교통편은
-방문 전에 확인해야 합니다. 예산 계산기의 기본 금액도 예시이며 직접 바꿀 수 있습니다.
+The destination information is reference data prepared for this project from commonly known facts. Opening hours, prices, and transport
+should be checked before visiting. The default amounts in the budget calculator are also examples and can be changed.
 
-여행지 사진의 저작권은 각 저작자에게 있으며, 저작자와 라이선스는 사이트의 [사진 출처](https://travel-korea-two.vercel.app/credits) 페이지와
-`src/data/photos.ts`에 적혀 있습니다.
+The copyright of each destination photo belongs to its author. Authors and licenses are listed on the site's
+[photo credits](https://travel-korea-two.vercel.app/credits) page and in `src/data/photos.ts`.

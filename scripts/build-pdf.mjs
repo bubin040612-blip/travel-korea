@@ -28,8 +28,8 @@ function inline(text) {
   // 주소 끝의 ** (굵게 표시)까지 링크로 삼키지 않도록 * 는 제외
   s = s.replace(/https?:\/\/[^\s<|)*]+/g, (u) => keep(`<a href="${u}">${u}</a>`));
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  // 날짜(2026-12-17)가 표 안에서 두 줄로 쪼개지지 않게
-  s = s.replace(/\d{4}-\d{2}-\d{2}/g, (d) => `<span class="nowrap">${d}</span>`);
+  // 날짜(2026-12-17)와 우선순위(Must-have)가 표 안에서 두 줄로 쪼개지지 않게
+  s = s.replace(/\d{4}-\d{2}-\d{2}|\b(?:Must|Should|Nice-to)-have\b/g, (d) => `<span class="nowrap">${d}</span>`);
   s = s.replace(/^\[x\]\s/i, "☑ ").replace(/^\[ \]\s/, "☐ ");
   s = s.replace(/✏️/g, '<mark class="todo">✏️</mark>');
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => saved[Number(i)]);
@@ -101,7 +101,7 @@ function markdownToHtml(md) {
 
     const para = [];
     while (i < lines.length && lines[i].trim() && !/^(#|\||>|---)/.test(lines[i]) && !LIST.test(lines[i])) para.push(lines[i++]);
-    html += `<p>${para.map(inline).join("<br>")}</p>`;
+    html += `<p>${para.map(inline).join(" ")}</p>`;
   }
   return html;
 }
@@ -110,7 +110,7 @@ function markdownToHtml(md) {
 
 const css = `
 @page { size: A4; margin: 18mm 16mm; }
-body { font-family: "Malgun Gothic", "Noto Sans KR", "Segoe UI Emoji", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #12263a; word-break: keep-all; }
+body { font-family: "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #12263a; word-break: keep-all; }
 h1 { font-size: 20pt; color: #12263a; border-bottom: 3px solid #ff6b4a; padding-bottom: 6px; margin: 0 0 12px; }
 h2 { font-size: 14pt; color: #12263a; border-left: 5px solid #ff6b4a; padding-left: 8px; margin: 22px 0 8px; break-after: avoid; }
 h3 { font-size: 11.5pt; color: #0b6f69; margin: 14px 0 6px; break-after: avoid; }
@@ -129,16 +129,16 @@ a { color: #c2410c; text-decoration: none; }
 .doc + .doc { break-before: page; }
 `;
 
-// 제목 바로 아래 정보 목록의 맨 앞에 "작성자" 줄을 넣습니다.
+// 제목 바로 아래 정보 목록의 맨 앞에 "Author" 줄을 넣습니다.
 const authorFile = join(outDir, "author.txt");
 const author = existsSync(authorFile) ? readFileSync(authorFile, "utf8").trim() : "";
 if (!author) console.log("참고: submission/author.txt 가 없어 PDF에 작성자 줄을 넣지 않았습니다.");
-const withAuthor = (md) => (author ? md.replace(/^- /m, `- 작성자: ${author}\n- `) : md);
+const withAuthor = (md) => (author ? md.replace(/^- /m, `- Author: ${author}\n- `) : md);
 
 const body = sources
   .map((f) => `<section class="doc">${markdownToHtml(withAuthor(readFileSync(join(root, f), "utf8")))}</section>`)
   .join("");
-const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>트레블코리아 — PRD & AI 개발 보고서</title><style>${css}</style></head><body>${body}</body></html>`;
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Travel Korea — PRD &amp; AI Development Report</title><style>${css}</style></head><body>${body}</body></html>`;
 
 mkdirSync(outDir, { recursive: true });
 const htmlPath = join(outDir, "PRD_and_AI_Report.html");
