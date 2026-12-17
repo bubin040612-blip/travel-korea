@@ -1,7 +1,7 @@
 # Travel Korea (트레블코리아) — Find Your Korean Destination with a Taste Quiz
 
-Answer 7 questions and the site finds the best matches among 20 destinations in Korea, with a **match rate (%) and the reasons**
-for each one. You can then prepare the whole trip in one place: **2-day itinerary, destination comparison, budget calculator, and packing checklist**.
+Answer seven questions to find the best matches among 20 destinations in Korea. The quiz shows **scores for the top three destinations** and explains **why the first choice fits your trip**.
+Compare saved destinations, explore a two-day itinerary, estimate your budget, and keep a packing checklist in one place.
 
 - Live site: https://travel-korea-two.vercel.app
 - GitHub: https://github.com/bubin040612-blip/travel-korea
@@ -14,7 +14,7 @@ The website is in Korean because it is made for Korean domestic travelers. The d
 | Page | Features |
 |---|---|
 | **Home** `/` | Full-screen destination photo, photo shortcuts for 8 themes (sea, nature, history, food, and more), a preview of real quiz results, recommended destinations, list by region |
-| **Taste quiz** `/quiz` | 7 questions, one step at a time (progress bar, back button). Scenery and interest questions are answered by choosing photos. Shows the top 3 with match rates and reasons from a 100-point score, and ranks 4th–9th in a bar chart |
+| **Taste quiz** `/quiz` | Answer seven questions one at a time, with a progress bar, a back button, and photo choices for scenery and interests. The top three cards show match scores. The first lists the reasons, while the other two show themes, budget level, and public transport access. A bar chart shows places 4–9. |
 | **Browse** `/destinations` | Name search; filters for region, theme, season, budget, and public transport; sort by match, name, or budget. A theme button on the home page opens this page with the filter already set |
 | **Destination details** `/destinations/[slug]` | For each of the 20 places: main photo, introduction, must-see places, 2-day itinerary (Day 1 / Day 2 tabs), local food, travel info, similar destinations |
 | **My Trips** `/my-trips` | Comparison table for up to 3 saved places; trip plans (budget calculator by date, people, and lodging type; packing checklist) |
@@ -108,9 +108,9 @@ Theme and season values are defined as TypeScript types, so a typo causes an err
 |---|---|---|---|---|---|---|
 | 25 | 20 | 15 | 15 | 10 | 10 | 5 |
 
-Themes are listed from the best match down, and themes listed earlier earn more points (for example, 25 points if the sea is the first theme,
-20 if it is the second). Each time points are earned, a reason such as "sea view" (바다 풍경) is collected and shown on the result screen.
-`rankDestinations()` sorts the 20 places by score, and by name when scores are tied, so the same answers always give the same result.
+Each destination lists its themes in order. For example, a sea view earns 25 scenery points if the sea is the first theme and 20 if it is the second.
+In [Minji's example](PRD.md#4-core-user-scenario), Busan earns 16 of the 20 experience points because local food is its third theme. It earns full credit for the other six answers, giving it 96%.
+`rankDestinations()` sorts the 20 places by rounded score and breaks ties by Korean name. Only the top result displays a list of reasons. See [the travel mode comparison](AI_REPORT.md#54-how-one-answer-changes-the-recommendation) for an example of how a single answer affects the scores.
 
 ### 3. Browser storage — `src/lib/storage.ts`
 `createLocalStore(key)` creates a small store that reads and writes a localStorage value, and React's `useSyncExternalStore`
