@@ -103,9 +103,11 @@ function SavedPanel({ slugs }: { slugs: string[] }) {
   }
 
   function togglePick(slug: string) {
-    setPicked((prev) =>
-      prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length < MAX_COMPARE ? [...prev, slug] : prev,
-    );
+    setPicked((prev) => {
+      const current = prev.filter((s) => slugs.includes(s));
+      if (current.includes(slug)) return current.filter((s) => s !== slug);
+      return current.length < MAX_COMPARE ? [...current, slug] : current;
+    });
   }
 
   return (
