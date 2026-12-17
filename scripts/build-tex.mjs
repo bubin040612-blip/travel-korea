@@ -238,6 +238,14 @@ const preamble = String.raw`% Travel Korea (트레블코리아) - PRD and AI-Ass
 \usepackage{iftex}
 \usepackage{kotex}
 \ifXeTeX
+  % 영문 본문은 Times 계열(TeX Gyre Termes), 제목은 Helvetica 계열(TeX Gyre Heros)로 씁니다.
+  % 둘 다 TeX Live에 들어 있는 글꼴이고, 찾지 못하면 LaTeX 기본 글꼴을 그대로 씁니다.
+  \IfFontExistsTF{texgyretermes-regular.otf}{%
+    \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]%
+  }{}%
+  \IfFontExistsTF{texgyreheros-regular.otf}{%
+    \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]%
+  }{}%
   % Overleaf에 있는 한글 글꼴을 순서대로 찾아 씁니다.
   \IfFontExistsTF{Noto Serif CJK KR}{%
     \setmainhangulfont{Noto Serif CJK KR}%
