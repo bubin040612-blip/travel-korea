@@ -7,7 +7,7 @@ The website is in Korean because its users are Korean domestic travelers. Korean
 
 ## 1. Product Overview
 
-**One-line summary**: A web service for university students and anyone planning a short trip in Korea. After a 7-question quiz, it recommends the best matches among 20 domestic destinations with a match rate and the reasons, then helps plan the trip with a 2-day itinerary, a budget calculator, and a packing checklist.
+**Travel Korea** helps students plan short trips in Korea. A seven-question quiz ranks 20 destinations by how well they match the traveler's preferences. Users can compare their favorites, explore a two-day itinerary, estimate costs, and keep a packing checklist.
 
 **Problem**
 - Searching for where to go returns so many ads and posts that deciding becomes harder.
@@ -15,7 +15,7 @@ The website is in Korean because its users are Korean domestic travelers. Korean
 - Itinerary, budget, and packing notes end up scattered, and things get forgotten.
 
 **Value**
-- Recommendations come with a match rate (%) and reasons, so users know why a place fits them.
+- Users can see how the top three places scored and why the first choice suits their trip.
 - Filters, sorting, and a side-by-side comparison of up to 3 saved places make the choice easier.
 - The itinerary, budget calculator, and checklist are in the same service, with no sign-up needed.
 
@@ -30,16 +30,16 @@ The website is in Korean because its users are Korean domestic travelers. Korean
 ## 3. Project Goals
 
 1. **Decide within 3 minutes**: The 7-question quiz immediately shows the top 3 destinations.
-2. **Explainable recommendations**: Every result shows a match rate (%) and the conditions it matched, such as "sea view" (바다 풍경).
+2. **Explain the top match.** Show a score for each of the top three destinations and list the preferences that led to the first recommendation, such as a sea view or easy access by public transport.
 3. **Enough content**: 20 destinations in 6 regions, each with an introduction, attractions, local food, a 2-day itinerary, best seasons, budget level, and public transport access.
 4. **From choice to plan**: Save → compare → trip plan all happen inside the service, and the data stays after a refresh.
-5. **Quality**: No broken layouts from mobile (375px) to PC; `npm run build` passes and every page opens on Vercel.
+5. **Quality.** Fit screens from 375px to desktop width, pass `npm run build` and load every page on Vercel.
 
 ## 4. Core User Scenario
 
 1. Minji, a university student, wants a 2-day trip with a friend after her final exams. On the home page, she presses **"Start the taste quiz" (취향 테스트 시작하기)**.
 2. She answers 7 questions one at a time — "With friends" (친구와), "Summer" (여름), "Open sea" (탁 트인 바다), "See as much as possible" (알차게 둘러보기), "Local food" (맛집 탐방), "Moderate budget" (적당하게), and "By train or bus" (기차·버스로) — while a progress bar shows her step.
-3. The results show **Busan 96%**, Tongyeong 94%, and Mokpo 93%, each with reasons such as "sea view" and "easy to reach by public transport".
+3. Minji sees **Busan (96%)**, Tongyeong (94%), and Mokpo (93%). Busan leads the list, and the site explains why. It has sea views, local food, and good public transport.
 4. On the Busan detail page, she checks the attractions, food, and 2-day itinerary (Day 1 / Day 2 tabs) and presses **Save** (찜하기). She saves Tongyeong and Mokpo too.
 5. On **My Trips** (내 여행), she compares the three places in a table, chooses Busan with her friend, and presses **Create a trip plan** (여행 계획 만들기).
 6. She enters 2 people, 1 night, and a lodging type to see the cost per person, and ticks off the packing checklist. When she returns days later, everything is still there.
@@ -49,7 +49,7 @@ The website is in Korean because its users are Korean domestic travelers. Korean
 | # | Feature | Description | Priority |
 |---|---|---|---|
 | F1 | Travel taste quiz | 7 questions, one step at a time, with a progress bar, back button, and retake | **Must-have** |
-| F2 | Match scoring and results | Scores each destination out of 100 (see 7.1). Shows the top 3 with match rates and reasons, and 4th–9th as a bar chart. Suggests changing conditions if the top match is below 70% | **Must-have** |
+| F2 | Match scoring and results | Show the top three scores out of 100 (see 7.1) and explain the top match. Chart places 4–9. Suggest changing preferences if the best score is below 70%. | **Must-have** |
 | F3 | Destination browsing | Cards for 20 places with name search and filters for region, theme, season, budget, and public transport | **Must-have** |
 | F4 | Destination details | Introduction, attractions, local food, best seasons, budget level, public transport access, tips | **Must-have** |
 | F5 | Shared navigation | Links to Home, Quiz, Destinations, and My Trips on every page, with the current page marked | **Must-have** |
@@ -90,7 +90,9 @@ No external APIs, login, database, or booking features are used. `npm run build`
 
 ### 7.1 Recommendation Scoring (src/lib/quiz.ts)
 
-Each answer is compared with the destination's attributes: scenery 25 points, must-have experience 20, travel style 15, season 15, companion 10, budget 10, and transport 5, for 100 in total. The total is shown as the match rate. Themes are stored from the best match down, so a theme listed earlier earns more points (e.g., 25 for the first theme, 20 for the second), which separates similar places. Ties are sorted by name, so the same answers always give the same result, and every matched item adds a reason to the result card.
+The quiz scores each destination out of 100. Scenery is worth 25 points and the experience the traveler most wants is worth 20. Travel style and season each count for 15, companion and budget for 10 each, and transport for 5. The site rounds the total to the nearest whole number and breaks ties by Korean name.
+
+**Why Busan scores 96%.** In Minji's example, the sea is Busan's first theme, so it earns all 25 scenery points. Local food is its third theme, so it earns 80% of 20, or 16 points. The other five answers earn full credit. The total is 25 + 16 + 15 + 15 + 10 + 10 + 5 = 96. This percentage measures how closely the city matches her answers.
 
 ## 8. Design Requirements
 
@@ -99,7 +101,7 @@ Each answer is compared with the destination's attributes: scenery 25 points, mu
 - **Font and icons**: Pretendard only, with hierarchy shown by weight; lucide line icons throughout.
 - **Layout**: Maximum width of 1200px; a grid of 1 column on mobile, 2 on tablet, and 3 on PC.
 - **Navigation**: A fixed top bar, transparent over the home photo and white after scrolling. The current page is underlined, and a badge shows the saved count. On mobile, a menu button opens the links.
-- **UX principles**: One question per screen with visible progress; a reason for every recommendation; buttons that lead from results → details → save → compare → plan; empty states that tell the user what to do next.
+- **User experience.** Show one question at a time and indicate progress. Explain the top match. Let users move from the results to a destination, save it, compare their choices, and create a plan. When a list is empty, show how to get started.
 
 ## 9. Milestones
 
@@ -111,3 +113,7 @@ Each answer is compared with the destination's attributes: scenery 25 points, mu
 | M4. Vercel deployment | GitHub repository and Vercel connection | All pages open at the deployment URL | 2026-12-10 |
 | M5. Design update | Real photos, full redesign, photo credits page | Photos on every page, checked on PC and mobile | 2026-12-10 |
 | M6. Submission | README, final PRD, AI development report | Submission ready | 2026-12-16 |
+
+### Results page in the final version (F2)
+
+The earlier PRD described a list of reasons for each of the top three places. On the deployed site, the first card lists the reasons. The next two cards show the match percentage, themes, budget level, and public transport access. The feature list and scenario in this version reflect what users see on the site.
