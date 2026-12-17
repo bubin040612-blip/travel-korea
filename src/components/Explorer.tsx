@@ -20,6 +20,7 @@ import { btnText, chip, input } from "@/lib/ui";
 
 type Sort = "match" | "name" | "budget";
 
+const normalizeSearch = (value: string) => value.replace(/[\s·]/g, "");
 const isTheme = (v: string | null): v is Theme => THEMES.includes(v as Theme);
 
 /** 여행지 목록 + 검색·필터·정렬 */
@@ -48,10 +49,10 @@ export default function Explorer() {
   );
 
   const results = useMemo(() => {
-    const q = query.replace(/\s/g, "");
+    const q = normalizeSearch(query);
     const list = DESTINATIONS.filter(
       (d) =>
-        (!q || d.name.replace(/\s|·/g, "").includes(q) || d.tagline.replace(/\s/g, "").includes(q) || d.themes.some((t) => t === q)) &&
+        (!q || normalizeSearch(d.name).includes(q) || normalizeSearch(d.tagline).includes(q) || d.themes.some((t) => t === q)) &&
         (regions.length === 0 || regions.includes(d.region)) &&
         (themes.length === 0 || themes.every((t) => d.themes.includes(t))) &&
         (!season || d.seasons.includes(season)) &&
