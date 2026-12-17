@@ -17,7 +17,7 @@ The website is in Korean because it is made for Korean domestic travelers. The d
 | **Taste quiz** `/quiz` | Answer seven questions one at a time, with a progress bar, a back button, and photo choices for scenery and interests. The top three cards show match scores. The first lists the reasons, while the other two show themes, budget level, and public transport access. A bar chart shows places 4–9. |
 | **Browse** `/destinations` | Name search; filters for region, theme, season, budget, and public transport; sort by match, name, or budget. A theme button on the home page opens this page with the filter already set |
 | **Destination details** `/destinations/[slug]` | For each of the 20 places: main photo, introduction, must-see places, 2-day itinerary (Day 1 / Day 2 tabs), local food, travel info, similar destinations |
-| **My Trips** `/my-trips` | Comparison table for up to 3 saved places; trip plans (budget calculator by date, people, and lodging type; packing checklist) |
+| **My Trips** `/my-trips` | Comparison table for up to 3 saved places; trip plans (budget calculator based on the number of nights, group size, and lodging type, plus a packing checklist) |
 | **Photo credits** `/credits` | Author, license, and source link for all 20 photos |
 
 - Saved places, quiz results, and trip plans are stored in **localStorage**, so they remain after a refresh or a later visit.
