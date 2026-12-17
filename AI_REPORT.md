@@ -6,7 +6,7 @@
 
 ## 1. AI Tools Used
 
-I used Anthropic's **Claude Code** (the Code tab of the Claude desktop app, with the Claude Opus 5.5 model). It edits files in the project folder, runs terminal commands, and opens the site in a built-in browser, so coding, testing, and deployment preparation were all done with one tool.
+I used **Claude Code** (Claude Opus 5.5) in the Claude desktop app to edit project files, run terminal commands, and test the site in a browser. I later used **ChatGPT** to check the live site and scoring code against the PRD and to revise the report.
 
 ## 2. Tasks the AI Helped With
 
@@ -18,17 +18,17 @@ I used Anthropic's **Claude Code** (the Code tab of the Claude desktop app, with
 | Testing | Checking layouts and features on PC and mobile in the browser, and fixing the bugs found |
 | Deployment and documents | Fixing environment errors, guiding the GitHub and Vercel deployment, drafting the README and this report (in Korean, then translated into English), building the PDF |
 
-I chose the topic and the name, made the repository public, and decided the design direction. I logged in to GitHub and Vercel and created the Vercel project myself. After the first deployment, I used the site, found that it had no photos and looked AI-made, and asked for the redesign.
+I chose the topic and the name Travel Korea, made the GitHub repository public, and created the Vercel project. When I tried the first version, I had to choose between destinations without seeing a single photo. I asked Claude to replace the colored cards with real photos so travelers could see what each place was like.
 
 ## 3. Representative Prompts
 
-I wrote the first two prompts in Korean. They are shown below translated into English and lightly edited for readability, without changing what I asked for. The third is quoted exactly as I typed it.
+I wrote the first two prompts in Korean. In 3.1, I paraphrase my original request and illustrate it with examples from the final quiz. Section 3.2 is a lightly edited translation, and 3.3 keeps my exact wording.
 
-### 3.1 Changing the topic
+### 3.1 Helping students choose where to go
 
-> I already built the "What should I eat today" site in an earlier project, so I want a different topic. From the example topics in the assignment file, choose the strongest one, such as a travel recommendation service, and build it at a much higher level of quality than the previous site.
+> Build a site for students who know what kind of trip they want but haven't decided where to go in Korea. Let them choose what they'd like to see and do, how much they can spend, and how they'll get around. Use those choices to recommend a few destinations. For example, if two friends want sea views and local food but neither can drive, which places would you suggest and why?
 
-The AI first suggested improving my earlier food recommendation site, but I had already done that topic, so I had it switch to a travel recommendation service, one of the assignment's examples. It proposed a flow from a taste quiz to reasons, comparison, and planning, wrote the PRD first, and then built the 5 pages in the order of the feature list (F1–F14).
+Searching for "things to do in Busan" assumes you already have Busan in mind. I wanted to help students decide which city to look up in the first place. Claude suggested a quiz and a comparison table, then drafted the PRD. The quiz ranks 20 destinations using seven answers. In Section 5.4, switching from public transport to a car raises Tongyeong's score from 94% to 96%, tying it with Busan.
 
 ### 3.2 Adding real photos and improving the design
 
@@ -48,7 +48,7 @@ I pointed out the missing photos and the awkward design after using the deployed
 
 | Item | Problem in the first result | Fix |
 |---|---|---|
-| Recommendation score | The score only checked whether a theme was present, so there were many ties. With friends, summer, sea, food, and public transport, Mokpo ranked first instead of Busan. | Themes are now listed from the best match down, and earlier themes earn more points. The same answers now give Busan 96%, Tongyeong 94%, and Mokpo 93%. |
+| Recommendation score | The first version gave equal credit to any place that listed a theme. A city known for its beaches could tie with one where the sea was a minor attraction. | The score now considers the order of each city's themes. For a traveler who picks the sea, a first-place listing earns 25 points and a second-place listing earns 20. |
 | Link to the trip plan | "Create a trip plan" on a detail page opened the Saved tab of My Trips, so the new plan was not visible. | The link adds `?trip=<plan id>`, and the page opens the Trip Plans tab and scrolls to that plan. |
 | Overall design | Gradient cards and emoji made the site look AI-generated. | Added 20 real photos and unified the colors, font, and icons. |
 | Photo captions | Two captions named specific bridges that could not be confirmed from the photo information. | Rewrote them to describe only what is visible. |
@@ -74,3 +74,18 @@ I pointed out the missing photos and the awkward design after using the deployed
 ### 5.3 Testing
 
 `npm run build` (29 pages) and `npm run lint` passed without errors. The quiz, filters, saving, comparison, budget calculator, and checklist were tested in Claude Code's built-in browser on PC (1440px) and mobile (375px), and every page of the deployed site opened without a login.
+
+### 5.4 How one answer changes the recommendation
+
+I used ChatGPT to check how a single change in Minji's answers affected the results on the live site. The first test used her seven answers from Section 4 of the PRD. The second kept the first six answers and changed only the last one, from public transport to a car.
+
+| Travel mode | Busan | Tongyeong | Mokpo |
+|---|---|---|---|
+| Train or bus | 96% | 94% | 93% |
+| Car | 96% | 96% | 93% |
+
+Only Tongyeong's score changed among the top three. Its public transport rating earns 3 out of 5 points, while traveling by car earns all 5. Busan and Mokpo already earned 5 points for public transport. Busan stays first in the second test because the code sorts tied destinations by name in Korean.
+
+### 5.5 Budget and saved trip check
+
+For two people staying one night in Busan, the default room, food, and activity costs came to KRW 300,000. Entering a round-trip fare of KRW 50,000 per person brought the total to KRW 400,000, or KRW 200,000 each. After a refresh, the three saved places, the fare, and the checked item on the packing list were still there.
