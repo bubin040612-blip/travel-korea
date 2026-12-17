@@ -34,7 +34,7 @@ The website is in Korean because it is made for Korean domestic travelers. The d
 
 ## Running Locally
 
-Node.js 20 or later is required.
+Node.js 24 LTS is recommended.
 
 ```bash
 npm install
